@@ -20,6 +20,8 @@ export type Project = {
   links?: ProjectLink[];
   /** URL do site em produção — habilita o preview na página de detalhes. */
   site?: string;
+  /** O site bloqueia iframe (X-Frame-Options): mostra a capa no lugar da prévia. */
+  noEmbed?: boolean;
   /** Estudos/referências: ficam na marcação compacta, fora da lista principal. */
   study?: boolean;
   private?: boolean;
@@ -152,6 +154,8 @@ export const projects: Project[] = [
     private: true,
     highlight: true,
     period: "2026 – atual",
+    site: "https://control-school.ideiasdev.tech/",
+    noEmbed: true,
   },
   {
     slug: "odontopro",
@@ -260,6 +264,7 @@ export const projects: Project[] = [
     ],
     private: true,
     highlight: true,
+    site: "https://datafi.com.br/",
   },
   {
     slug: "style-hub",
@@ -402,6 +407,7 @@ export const projects: Project[] = [
     private: true,
     period: "nov/2026",
     highlight: true,
+    site: "https://icm.ideiasdev.tech/dashboard",
   },
   {
     slug: "hospital-blog",
@@ -422,6 +428,7 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/hospital-blog" }],
     period: "nov/2026",
     highlight: true,
+    site: "https://projeto-hospital.ideiasdev.tech/",
   },
   {
     slug: "b7cicd-example",

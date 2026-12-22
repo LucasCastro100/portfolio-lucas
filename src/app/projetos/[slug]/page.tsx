@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <Reveal delay={0.05}>
           <section aria-label="Prévia do site" className="mt-10">
-            {project.site ? (
+            {project.site && !project.noEmbed ? (
               <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/40">
                 <div className="flex items-center gap-3 border-b border-line bg-background/70 px-4 py-3">
                   <span className="flex gap-1.5" aria-hidden>
@@ -125,7 +125,20 @@ export default async function ProjectPage({ params }: PageProps) {
                 </p>
               </div>
             ) : (
-              <ProjectCover project={project} priority className="shadow-2xl shadow-black/50" />
+              <div className="relative">
+                <ProjectCover project={project} priority className="shadow-2xl shadow-black/50" />
+                {project.site ? (
+                  <a
+                    href={project.site}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-neon px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-foreground"
+                  >
+                    <ExternalIcon className="size-4" />
+                    Abrir site
+                  </a>
+                ) : null}
+              </div>
             )}
           </section>
         </Reveal>
