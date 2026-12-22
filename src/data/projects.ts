@@ -341,7 +341,7 @@ export const projects: Project[] = [
   {
     slug: "rcstudio",
     name: "RC Studio",
-    tagline: "Site institucional de estúdio de produção musical",
+    tagline: "Site de um estúdio de produção musical",
     description:
       "Site da RC Studio, feito em WordPress, com imagens otimizadas para abrir rápido.",
     category: "Frontend",
@@ -352,9 +352,9 @@ export const projects: Project[] = [
   {
     slug: "linkedin-toolkit",
     name: "LinkedIn Toolkit",
-    tagline: "Guias e checklists de otimização de perfil",
+    tagline: "Guias para montar um bom perfil no LinkedIn",
     description:
-      "Guias e textos prontos para montar um bom perfil no LinkedIn, do título às experiências.",
+      "Passo a passo e textos prontos para cada parte do perfil, do título às experiências.",
     category: "Conteúdo",
     stack: ["Markdown"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/linkedin" }],
@@ -455,9 +455,9 @@ export const projects: Project[] = [
   {
     slug: "perfil-github",
     name: "Perfil GitHub",
-    tagline: "README do perfil com biografia e links",
+    tagline: "Página de apresentação do meu GitHub",
     description:
-      "A página de apresentação do meu GitHub, com os projetos e os contatos.",
+      "Reúne quem eu sou, os projetos e os contatos.",
     category: "Conteúdo",
     stack: ["Markdown", "GitHub"],
     links: [
@@ -467,9 +467,9 @@ export const projects: Project[] = [
   {
     slug: "all-agend",
     name: "All Agend",
-    tagline: "Projeto de agendamento",
+    tagline: "Reserva de horários pela internet",
     description:
-      "Projeto de estudo para reservar horários pela internet.",
+      "Projeto de estudo: a pessoa escolhe o horário e faz a reserva.",
     category: "Frontend",
     stack: ["TypeScript", "React", "Next.js"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/all-agend" }],

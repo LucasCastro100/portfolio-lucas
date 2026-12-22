@@ -68,7 +68,7 @@ Todo o conteúdo é orientado a dados — não precisa mexer nos componentes:
   - `metrics` → grade de números reais extraídos do código;
   - `systems` → lista expansível de módulos (usada no IdeiasDev, com 5 sistemas).
 - **Tecnologias:** `src/data/tech.ts` — cada item é um ícone do pacote `simple-icons`,
-  agrupado em Frontend, Backend, Banco de dados, Automação & Dados, DevOps & Infra e Ferramentas.
+  agrupado em Frontend, Backend, Banco de dados, Automação e dados, Servidores e publicação e Ferramentas.
 
 ## CI (GitHub Actions)
 

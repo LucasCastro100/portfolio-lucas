@@ -7,7 +7,7 @@ export function Experience() {
     <Section id="experiencia">
       <SectionHeading
         title="Trajetória"
-        description="Onde trabalho hoje e por onde passei."
+        description="Onde trabalho hoje e onde já trabalhei."
       />
 
       <ol className="relative border-l border-line">

@@ -15,31 +15,31 @@ const services: Service[] = [
     icon: LayoutIcon,
     title: "Sites e sistemas",
     description:
-      "Sites, sistemas de gestão e plataformas online.",
+      "Site de empresa, sistema de gestão, plataforma de cursos e área do cliente.",
     items: [
-      "Next.js, Node.js e Laravel",
-      "Login seguro e pagamento online",
-      "Painéis, relatórios e integrações",
+      "Login, permissões e pagamento online",
+      "Painéis e relatórios em PDF",
+      "Feitos com Next.js, Node.js e Laravel",
     ],
   },
   {
     icon: ServerIcon,
     title: "Publicação e servidores",
-    description: "Configuro servidores, publico e mantenho os sistemas no ar.",
+    description: "Coloco o sistema na internet e cuido do servidor.",
     items: [
-      "Docker",
-      "Testes e publicação automáticos com GitHub Actions",
-      "Linux, Nginx, Traefik e Portainer",
+      "Servidores Linux com Docker",
+      "Testes e publicação automáticos a cada mudança",
+      "Feito com Nginx, Traefik e GitHub Actions",
     ],
   },
   {
     icon: BotIcon,
     title: "Automações",
-    description: "Automatizo cadastros, relatórios e envio de mensagens.",
+    description: "Programo o computador para fazer as tarefas repetitivas.",
     items: [
-      "Robôs com Python, Selenium e Playwright",
-      "Sistemas conectados com n8n",
-      "Dados e relatórios sempre atualizados",
+      "Cadastros feitos a partir de uma planilha",
+      "Relatórios e mensagens no WhatsApp",
+      "Feitas com Python, Playwright e n8n",
     ],
   },
 ];
@@ -49,7 +49,7 @@ export function Services() {
     <Section id="servicos">
       <SectionHeading
         title="O que eu faço"
-        description="Desenvolvimento, publicação e automação de sistemas."
+        description="Três tipos de trabalho que você pode contratar."
       />
 
       <div className="grid gap-5 md:grid-cols-3">

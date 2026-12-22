@@ -23,7 +23,7 @@ export function Skills() {
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="text-sm font-semibold text-foreground">{group.title}</h3>
                 <span className="font-mono text-[11px] text-muted/60">
-                  {group.techs.length} techs
+                  {group.techs.length} ferramentas
                 </span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-muted">{group.description}</p>

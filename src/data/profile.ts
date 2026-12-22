@@ -25,9 +25,9 @@ export const profile = {
     stackLabel: "O que uso no dia a dia",
     stack: [
       { label: "Frontend", value: "React, Next.js, TypeScript, Tailwind CSS" },
-      { label: "Backend & APIs", value: "Node.js, NestJS, Laravel, Python, REST APIs" },
-      { label: "Infra & Automação", value: "Docker, Nginx, CI/CD, n8n, automação de fluxos" },
-      { label: "Maker & Hardware", value: "Prototipagem, Arduino, Corte a Laser, Impressão 3D" },
+      { label: "Backend e APIs", value: "Node.js, NestJS, Laravel, Python, REST APIs" },
+      { label: "Servidores e automação", value: "Docker, Nginx, CI/CD, n8n, automação de fluxos" },
+      { label: "Robótica e prototipagem", value: "Prototipagem, Arduino, Corte a Laser, Impressão 3D" },
     ],
     closing:
       "Disponível para vagas, projetos e parcerias.",
@@ -57,7 +57,7 @@ export const experiences: Experience[] = [
       "Clubset: videomakers trocam e vendem serviços e equipamentos entre si.",
       "Neuro Comunicação: cursos online de PNL, com pagamento pelo site e certificado em PDF.",
       "Control School: organiza escolas, turmas e alunos e faz sozinho o cadastro que antes era digitado.",
-      "Automações com n8n: ligam um sistema ao outro e acabam com tarefas repetitivas.",
+      "Automações com n8n: passam os dados de um sistema para o outro sem ninguém digitar.",
     ],
   },
   {

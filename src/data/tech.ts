@@ -65,7 +65,7 @@ export type TechGroup = {
 export const techGroups: TechGroup[] = [
   {
     title: "Frontend",
-    description: "Interfaces modernas, animadas e acessíveis.",
+    description: "Para criar as telas.",
     techs: [
       siNextdotjs,
       siReact,
@@ -85,7 +85,7 @@ export const techGroups: TechGroup[] = [
   },
   {
     title: "Backend",
-    description: "APIs, regras de negócio e integrações.",
+    description: "Para o que roda no servidor.",
     techs: [
       siNodedotjs,
       siNestjs,
@@ -101,17 +101,17 @@ export const techGroups: TechGroup[] = [
   },
   {
     title: "Banco de dados",
-    description: "Modelagem e persistência de dados.",
+    description: "Para guardar e consultar as informações.",
     techs: [siPostgresql, siMysql, siMongodb, siSqlite, siRedis],
   },
   {
-    title: "Automação & Dados",
-    description: "Robôs, scraping, integrações e automação de fluxos com Python e n8n.",
+    title: "Automação e dados",
+    description: "Para criar robôs, ligar sistemas e analisar dados.",
     techs: [siPython, siSelenium, siPandas, siNumpy, siStreamlit, siN8n],
   },
   {
-    title: "DevOps & Infra",
-    description: "Containers, servidores e entrega contínua.",
+    title: "Servidores e publicação",
+    description: "Para colocar o sistema no ar.",
     techs: [
       siDocker,
       siGit,
@@ -127,7 +127,7 @@ export const techGroups: TechGroup[] = [
   },
   {
     title: "Ferramentas",
-    description: "O que uso no dia a dia para construir e entregar.",
+    description: "Para programar, montar sites e prototipar.",
     techs: [
       siWordpress,
       siComposer,
