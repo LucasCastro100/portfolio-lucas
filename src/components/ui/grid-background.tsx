@@ -1,6 +1,6 @@
 /**
- * Fundo sóbrio: grade técnica sutil + um único brilho azul no topo + grão.
- * Substitui os antigos blobs coloridos (efeito "aurora").
+ * Fundo de placa de circuito: máscara de solda verde com uma grade de pads
+ * muito sutil e grão. Sem brilhos coloridos — o destaque fica no conteúdo.
  */
 export function GridBackground() {
   return (
@@ -9,20 +9,17 @@ export function GridBackground() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
     >
       <div
-        className="absolute inset-0 opacity-60"
+        className="absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
-          backgroundSize: "68px 68px",
-          maskImage:
-            "radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 78%)",
+            "radial-gradient(circle at center, rgba(237,235,224,0.09) 1px, transparent 1.4px)",
+          backgroundSize: "28px 28px",
+          maskImage: "linear-gradient(to bottom, #000 0%, transparent 85%)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, transparent 85%)",
         }}
       />
-      <div className="absolute -top-72 left-1/2 size-[48rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[150px]" />
       <div
-        className="absolute inset-0 opacity-[0.025]"
+        className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
         style={{ backgroundImage: "url(/noise.svg)", backgroundSize: "180px 180px" }}
       />
     </div>

@@ -8,18 +8,24 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-copper: var(--copper);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-jetbrains);
 }
 
 :root {
-  --background: #05070c;
-  --foreground: #e9eefb;
-  --card: rgba(255, 255, 255, 0.03);
-  --muted: #8a99b5;
-  --line: rgba(255, 255, 255, 0.08);
-  --accent: #3b82f6;
-  --accent-soft: rgba(59, 130, 246, 0.12);
+  /* Placa de circuito: máscara de solda, serigrafia e cobre */
+  --background: #0b2a21;
+  --surface: #103629;
+  --foreground: #edebe0;
+  --card: rgba(237, 235, 224, 0.035);
+  --muted: #9db3a8;
+  --line: rgba(237, 235, 224, 0.1);
+  --accent: #d9a54c;
+  --copper: #d9a54c;
+  --accent-soft: rgba(217, 165, 76, 0.13);
 }
 
 * {
@@ -33,14 +39,14 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: var(--accent);
-  color: #030712;
+  color: #0b2a21;
 }
 
 /* Scrollbar */
@@ -57,6 +63,20 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+/* Títulos: Archivo expandido e pesado */
+@utility font-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 @utility card {
