@@ -15,7 +15,7 @@ const services: Service[] = [
     icon: LayoutIcon,
     title: "Sites e sistemas",
     description:
-      "Sob medida para o que você precisa, do site simples ao sistema de gestão.",
+      "Sites, sistemas de gestão e plataformas online.",
     items: [
       "Next.js, Node.js e Laravel",
       "Login seguro e pagamento online",
@@ -25,7 +25,7 @@ const services: Service[] = [
   {
     icon: ServerIcon,
     title: "Publicação e servidores",
-    description: "Coloco no ar e mantenho funcionando.",
+    description: "Configuro servidores, publico e mantenho os sistemas no ar.",
     items: [
       "Docker",
       "Testes e publicação automáticos com GitHub Actions",
@@ -35,7 +35,7 @@ const services: Service[] = [
   {
     icon: BotIcon,
     title: "Automações",
-    description: "O que você faz à mão todo dia, o computador passa a fazer.",
+    description: "Automatizo cadastros, relatórios e envio de mensagens.",
     items: [
       "Robôs com Python, Selenium e Playwright",
       "Sistemas conectados com n8n",
@@ -49,7 +49,7 @@ export function Services() {
     <Section id="servicos">
       <SectionHeading
         title="O que eu faço"
-        description="Crio o sistema, coloco no ar e automatizo o que dá trabalho."
+        description="Desenvolvimento, publicação e automação de sistemas."
       />
 
       <div className="grid gap-5 md:grid-cols-3">
