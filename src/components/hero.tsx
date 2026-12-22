@@ -1,128 +1,81 @@
 import { profile } from "@/data/profile";
-import {
-  ArrowIcon,
-  DownloadIcon,
-  GithubIcon,
-  LinkedinIcon,
-  MailIcon,
-  WhatsappIcon,
-} from "./icons";
+import { DownloadIcon, GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from "./icons";
+import { Lanyard } from "./lanyard/lanyard";
 import { Magnetic } from "./ui/magnetic";
-import { ProfileCard3D } from "./ui/profile-card-3d";
 import { Reveal } from "./ui/reveal";
-import { BlurFade } from "./ui/blur-fade";
+import { SplitTitle } from "./ui/split-title";
 
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5 pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.45fr_1fr]">
-          <div>
-            <Reveal>
-              <span className="chip">
-                <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-                Disponível para novos projetos
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.2fr_1fr]">
+        <div className="pt-14 pb-4 lg:py-20">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 text-sm text-muted">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300/60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-300" />
               </span>
-            </Reveal>
+              Disponível para novos projetos
+            </p>
+          </Reveal>
 
-            <Reveal delay={0.05}>
-              <p className="mt-8 font-mono text-xs font-medium uppercase tracking-[0.25em] text-accent">
-                {profile.role}
-              </p>
-            </Reveal>
+          <SplitTitle
+            text={profile.shortName}
+            delay={0.1}
+            className="font-display mt-6 text-[clamp(3rem,9vw,6.75rem)] leading-[0.92]"
+          />
 
-            <BlurFade delay={0.1}>
-              <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                {profile.name}
-              </h1>
-            </BlurFade>
+          <Reveal delay={0.45}>
+            <p className="mt-6 text-lg font-medium text-copper sm:text-xl">
+              {profile.role}, {profile.headline.toLowerCase()}
+            </p>
+            <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg">
+              {profile.tagline}
+            </p>
+          </Reveal>
 
-            <BlurFade delay={0.2}>
-              <p className="mt-6 max-w-2xl text-xl font-medium leading-snug text-foreground sm:text-2xl">
-                {profile.headline}
-              </p>
-            </BlurFade>
-
-            <Reveal delay={0.25}>
-              <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-muted">
-                {profile.githubBio.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+          <Reveal delay={0.55}>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Magnetic
+                href="#projetos"
+                className="gap-2 rounded-full bg-copper px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground"
+              >
+                Ver projetos
+              </Magnetic>
+              <Magnetic
+                href={profile.resume}
+                target="_blank"
+                className="gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-copper hover:text-copper"
+              >
+                <DownloadIcon className="size-4" />
+                Baixar currículo
+              </Magnetic>
+              <div className="flex items-center gap-1 pl-1">
+                <IconButton href={profile.github} label="GitHub">
+                  <GithubIcon className="size-[18px]" />
+                </IconButton>
+                <IconButton href={profile.linkedin} label="LinkedIn">
+                  <LinkedinIcon className="size-[18px]" />
+                </IconButton>
+                <IconButton href={`mailto:${profile.email}`} label="E-mail">
+                  <MailIcon className="size-[18px]" />
+                </IconButton>
+                <IconButton href={profile.whatsapp} label="WhatsApp">
+                  <WhatsappIcon className="size-[18px]" />
+                </IconButton>
               </div>
-
-              <div className="mt-6 max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                  {profile.githubBio.stackLabel}
-                </p>
-                <dl className="mt-3 space-y-1.5 text-sm">
-                  {profile.githubBio.stack.map((group) => (
-                    <div key={group.label} className="flex flex-wrap gap-x-1.5">
-                      <dt className="font-medium text-foreground">{group.label}:</dt>
-                      <dd className="text-muted">{group.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
-                {profile.githubBio.closing}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Magnetic
-                  href="#projetos"
-                  className="shine group gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_40px_-12px_var(--accent)]"
-                >
-                  Ver projetos
-                  <ArrowIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </Magnetic>
-                <Magnetic
-                  href={profile.resume}
-                  target="_blank"
-                  className="gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent/60 hover:bg-accent-soft"
-                >
-                  <DownloadIcon className="size-4" />
-                  Currículo
-                </Magnetic>
-
-                <div className="flex items-center gap-1 pl-1">
-                  <IconButton href={profile.github} label="GitHub">
-                    <GithubIcon className="size-[18px]" />
-                  </IconButton>
-                  <IconButton href={profile.linkedin} label="LinkedIn">
-                    <LinkedinIcon className="size-[18px]" />
-                  </IconButton>
-                  <IconButton href={`mailto:${profile.email}`} label="E-mail">
-                    <MailIcon className="size-[18px]" />
-                  </IconButton>
-                  <IconButton href={profile.whatsapp} label="WhatsApp">
-                    <WhatsappIcon className="size-[18px]" />
-                  </IconButton>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          <BlurFade delay={0.25}>
-            <ProfileCard3D />
-          </BlurFade>
+            </div>
+          </Reveal>
         </div>
+
+        <Lanyard className="h-[560px] lg:-mt-16 lg:h-[calc(100svh)] lg:max-h-[820px]" />
       </div>
     </section>
   );
 }
 
-function IconButton({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
+function IconButton({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
     <a
       href={href}
@@ -130,7 +83,7 @@ function IconButton({
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="grid size-10 place-items-center rounded-full border border-line bg-card text-muted transition-colors hover:border-accent/60 hover:text-foreground"
+      className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-copper"
     >
       {children}
     </a>

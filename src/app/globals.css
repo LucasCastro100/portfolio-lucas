@@ -211,3 +211,25 @@ body {
     animation: none !important;
   }
 }
+
+/* Balanço suave do crachá estático (celular) */
+@keyframes badge-swing {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-badge-swing {
+  transform-origin: 50% 0;
+  animation: badge-swing 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-badge-swing {
+    animation: none !important;
+  }
+}
