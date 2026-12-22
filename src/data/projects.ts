@@ -31,7 +31,7 @@ export type Project = {
   image?: string;
 };
 
-export type CoverVariant = "modules" | "dashboard" | "terminal" | "browser" | "calendar";
+export type CoverVariant = "modules" | "dashboard" | "browser" | "calendar" | "marketplace" | "roster" | "analytics" | "members" | "blog";
 
 export type ProjectCover = {
   /** Matiz (0–360) da cor de destaque da capa, em OKLCH. */
@@ -41,15 +41,17 @@ export type ProjectCover = {
 
 const covers: Record<string, ProjectCover> = {
   "ideias-dev": { hue: 75, variant: "modules" },
-  clubset: { hue: 20, variant: "browser" },
-  "control-school": { hue: 160, variant: "dashboard" },
+  clubset: { hue: 20, variant: "marketplace" },
+  "control-school": { hue: 160, variant: "roster" },
   odontopro: { hue: 210, variant: "calendar" },
   neurocomunicacao: { hue: 300, variant: "browser" },
   "calendario-unificado": { hue: 250, variant: "calendar" },
-  "register-students": { hue: 110, variant: "terminal" },
-  datafi: { hue: 340, variant: "dashboard" },
-  "style-hub": { hue: 50, variant: "modules" },
+  "register-students": { hue: 110, variant: "browser" },
+  datafi: { hue: 340, variant: "analytics" },
+  "style-hub": { hue: 50, variant: "browser" },
   "app-financas": { hue: 130, variant: "dashboard" },
+  icm: { hue: 285, variant: "members" },
+  "hospital-blog": { hue: 195, variant: "blog" },
 };
 
 const defaultCover: ProjectCover = { hue: 75, variant: "browser" };
@@ -399,6 +401,7 @@ export const projects: Project[] = [
     ],
     private: true,
     period: "nov/2026",
+    highlight: true,
   },
   {
     slug: "hospital-blog",
@@ -418,6 +421,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/hospital-blog" }],
     period: "nov/2026",
+    highlight: true,
   },
   {
     slug: "b7cicd-example",

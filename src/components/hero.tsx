@@ -69,7 +69,7 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Lanyard className="h-[560px] lg:-mt-16 lg:h-[calc(100svh)] lg:max-h-[820px]" />
+        <Lanyard className="h-[600px] lg:-mt-16 lg:h-[calc(100svh)] lg:max-h-[820px]" />
       </div>
     </section>
   );

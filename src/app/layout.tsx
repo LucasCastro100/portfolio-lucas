@@ -5,6 +5,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/data/profile";
 import { GridBackground } from "@/components/ui/grid-background";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -70,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <GridBackground />
         <ScrollProgress />
+        <SmoothScroll />
         {children}
         <Analytics />
         <SpeedInsights />

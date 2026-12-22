@@ -10,6 +10,8 @@ import {
   SparkIcon,
 } from "@/components/icons";
 import { Reveal } from "@/components/ui/reveal";
+import { ProjectCover } from "@/components/project-cover";
+import { SplitTitle } from "@/components/ui/split-title";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -43,6 +45,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
   if (!project) notFound();
 
+  const listed = projects.filter((item) => !item.study);
+  const position = listed.findIndex((item) => item.slug === project.slug);
+  const next = position >= 0 ? listed[(position + 1) % listed.length] : listed[0];
+
   const domain = project.site
     ? new URL(project.site).hostname.replace(/^www\./, "")
     : null;
@@ -60,28 +66,24 @@ export default async function ProjectPage({ params }: PageProps) {
 
         <Reveal>
           <header className="mt-10 border-b border-line pb-8">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              <span>{project.category}</span>
-              {project.period ? (
-                <span className="text-muted/70">· {project.period}</span>
-              ) : null}
-              {project.highlight ? (
-                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] tracking-wide text-accent">
-                  Destaque
-                </span>
-              ) : null}
+            <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
+              <span>
+                {project.category}
+                {project.period ? `, ${project.period}` : null}
+              </span>
               {project.private ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2 py-0.5 text-[10px] tracking-wide text-muted">
-                  <LockIcon className="size-3" />
-                  Privado
+                <span className="inline-flex items-center gap-1.5">
+                  <LockIcon className="size-3.5" />
+                  Código privado
                 </span>
               ) : null}
             </div>
 
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-              {project.name}
-            </h1>
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">
+            <SplitTitle
+              text={project.name}
+              className="font-display mt-4 text-[clamp(2.6rem,7vw,5rem)] leading-[0.95]"
+            />
+            <p className="mt-4 max-w-3xl text-lg leading-relaxed text-neon sm:text-xl">
               {project.tagline}
             </p>
           </header>
@@ -119,27 +121,11 @@ export default async function ProjectPage({ params }: PageProps) {
                   className="h-[320px] w-full bg-white sm:h-[520px]"
                 />
                 <p className="border-t border-line px-4 py-2 text-xs text-muted/70">
-                  Alguns sites bloqueiam a exibição dentro de um iframe. Use “Abrir
-                  site” para ver a versão completa.
+                  Se a prévia não carregar, use “Abrir site” para ver a versão completa.
                 </p>
               </div>
             ) : (
-              <div className="relative overflow-hidden rounded-2xl border border-dashed border-line bg-card px-6 py-14 text-center">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
-                />
-                <span className="mx-auto grid size-12 place-items-center rounded-xl border border-line bg-background/60 text-accent">
-                  <ExternalIcon className="size-5" />
-                </span>
-                <p className="mt-4 text-sm font-semibold text-foreground">
-                  Site em breve
-                </p>
-                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-                  O link de produção deste projeto será adicionado aqui, com uma
-                  prévia e o resumo do que ele faz.
-                </p>
-              </div>
+              <ProjectCover project={project} priority className="shadow-2xl shadow-black/50" />
             )}
           </section>
         </Reveal>
@@ -147,7 +133,7 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <Reveal>
             <section>
-              <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              <h2 className="font-display text-2xl">
                 Visão geral
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
@@ -156,7 +142,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
               {project.systems?.length ? (
                 <>
-                  <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                  <h3 className="mt-10 text-sm font-semibold text-neon">
                     O que ele faz
                   </h3>
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -178,7 +164,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <Reveal delay={0.08}>
             <aside className="space-y-8">
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                <h2 className="text-sm font-semibold text-neon">
                   Stack
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -191,7 +177,7 @@ export default async function ProjectPage({ params }: PageProps) {
               </div>
 
               <div>
-                <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+                <h2 className="text-sm font-semibold text-neon">
                   Links
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-4">
@@ -233,6 +219,19 @@ export default async function ProjectPage({ params }: PageProps) {
             </aside>
           </Reveal>
         </div>
+
+        {next && next.slug !== project.slug ? (
+          <Link
+            href={`/projetos/${next.slug}`}
+            className="group mt-24 block border-t border-line pt-10"
+          >
+            <span className="text-sm text-muted">Próximo projeto</span>
+            <span className="font-display mt-2 flex items-center gap-4 text-[clamp(2rem,5vw,3.5rem)] leading-none transition-colors group-hover:text-neon">
+              {next.name}
+              <ArrowIcon className="size-8 transition-transform duration-300 group-hover:translate-x-2" />
+            </span>
+          </Link>
+        ) : null}
       </div>
     </main>
   );
