@@ -27,7 +27,38 @@ export type Project = {
   period?: string;
   /** Módulos/sistemas internos de uma plataforma multi-sistema. */
   systems?: { icon: string; name: string }[];
+  /** Print real do projeto (em /public). Quando existe, substitui a capa gerada. */
+  image?: string;
 };
+
+export type CoverVariant = "modules" | "dashboard" | "terminal" | "browser" | "calendar";
+
+export type ProjectCover = {
+  /** Matiz (0–360) da cor de destaque da capa, em OKLCH. */
+  hue: number;
+  variant: CoverVariant;
+};
+
+const covers: Record<string, ProjectCover> = {
+  "ideias-dev": { hue: 75, variant: "modules" },
+  clubset: { hue: 20, variant: "browser" },
+  "control-school-front": { hue: 160, variant: "dashboard" },
+  "control-school-back": { hue: 160, variant: "terminal" },
+  "control-school": { hue: 140, variant: "dashboard" },
+  odontopro: { hue: 210, variant: "calendar" },
+  neurocomunicacao: { hue: 300, variant: "browser" },
+  "calendario-unificado": { hue: 250, variant: "calendar" },
+  "register-students": { hue: 110, variant: "terminal" },
+  datafi: { hue: 340, variant: "dashboard" },
+  "style-hub": { hue: 50, variant: "modules" },
+  "app-financas": { hue: 130, variant: "dashboard" },
+};
+
+const defaultCover: ProjectCover = { hue: 75, variant: "browser" };
+
+export function getCover(project: Project): ProjectCover {
+  return covers[project.slug] ?? defaultCover;
+}
 
 export const projects: Project[] = [
   {
