@@ -33,7 +33,7 @@ export type Project = {
   image?: string;
 };
 
-export type CoverVariant = "modules" | "dashboard" | "browser" | "calendar" | "marketplace" | "roster" | "analytics" | "members" | "blog";
+export type CoverVariant = "modules" | "dashboard" | "browser" | "calendar" | "marketplace" | "roster" | "analytics" | "members" | "blog" | "courses";
 
 export type ProjectCover = {
   /** Matiz (0–360) da cor de destaque da capa, em OKLCH. */
@@ -46,7 +46,7 @@ const covers: Record<string, ProjectCover> = {
   clubset: { hue: 20, variant: "marketplace" },
   "control-school": { hue: 160, variant: "roster" },
   odontopro: { hue: 210, variant: "calendar" },
-  neurocomunicacao: { hue: 300, variant: "browser" },
+  neurocomunicacao: { hue: 300, variant: "courses" },
   "calendario-unificado": { hue: 250, variant: "calendar" },
   "register-students": { hue: 110, variant: "browser" },
   datafi: { hue: 340, variant: "analytics" },
@@ -126,6 +126,8 @@ export const projects: Project[] = [
     private: true,
     highlight: true,
     period: "em andamento",
+    site: "https://clubset.com.br/",
+    noEmbed: true,
   },
   {
     slug: "control-school",
@@ -195,6 +197,8 @@ export const projects: Project[] = [
     ],
     private: true,
     period: "em andamento",
+    site: "https://neurocomunicacaobrasil.com.br",
+    highlight: true,
   },
   {
     slug: "calendario-unificado",

@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Zoom Education For Life",
-    role: "Orientador Tecnológico",
+    role: "Orientador Pedagógico",
     period: "fev/2021 – atual",
     current: true,
     description:

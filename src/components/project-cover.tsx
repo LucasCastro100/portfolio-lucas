@@ -83,6 +83,8 @@ function Variant({ variant, project }: { variant: CoverVariant; project: Project
       return <Members />;
     case "blog":
       return <Blog />;
+    case "courses":
+      return <Courses />;
     default:
       return <Browser project={project} />;
   }
@@ -375,6 +377,44 @@ function Blog() {
             <span className={cn(bar, "mt-1 block h-1.5 w-4/5")} />
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function Courses() {
+  const modules = [
+    { name: "Fundamentos de PNL", progress: 100 },
+    { name: "Rapport e linguagem", progress: 72 },
+    { name: "Sistemas representacionais", progress: 40 },
+    { name: "Ancoragem", progress: 0 },
+  ];
+  return (
+    <div className="grid h-full grid-cols-[1.5fr_1fr] gap-[4%]">
+      <div className="flex flex-col gap-[4%]">
+        <div className="relative flex-1 overflow-hidden rounded-lg bg-[var(--c-soft)]">
+          <span className="absolute inset-0 m-auto grid size-8 place-items-center rounded-full bg-[var(--c)] text-[10px] text-background">
+            ▶
+          </span>
+          <span className="absolute inset-x-[4%] bottom-[8%] h-1 rounded-full bg-foreground/15">
+            <span className="block h-full w-2/5 rounded-full bg-[var(--c)]" />
+          </span>
+        </div>
+        <p className={cn(tiny, "text-foreground/70")}>Aula 3: Rapport na prática</p>
+      </div>
+      <div className="flex flex-col gap-[5%] rounded-lg border border-foreground/10 p-[6%]">
+        <span className={cn(tiny, "text-foreground/50")}>Módulos</span>
+        {modules.map((m) => (
+          <div key={m.name}>
+            <p className={cn(tiny, "truncate text-foreground/70")}>{m.name}</p>
+            <span className="mt-1 block h-1 rounded-full bg-foreground/10">
+              <span className="block h-full rounded-full bg-[var(--c)]" style={{ width: `${m.progress}%` }} />
+            </span>
+          </div>
+        ))}
+        <span className={cn(tiny, "mt-auto rounded-md border border-[var(--c)] px-2 py-1 text-center text-[var(--c)]")}>
+          Certificado PDF
+        </span>
       </div>
     </div>
   );

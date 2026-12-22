@@ -153,7 +153,7 @@ export function drawBack(ctx: CanvasRenderingContext2D, a: Assets) {
     [["// lucas.config.ts", d]],
     [],
     [["export const ", k], ["lucas", f], [" = {", t]],
-    [["  role", t], [": ", d], ['"full stack"', str], [",", d]],
+    [["  areas", t], [": [", d], ['"full stack"', str], [", ", d], ['"dados"', str], [", ", d], ['"IA"', str], ["],", d]],
     [["  front", t], [": [", d], ['"Next.js"', str], [", ", d], ['"React"', str], ["],", d]],
     [["  back", t], [": [", d], ['"Laravel"', str], [", ", d], ['"Node"', str], ["],", d]],
     [["  infra", t], [": [", d], ['"Docker"', str], [", ", d], ['"n8n"', str], ["],", d]],
