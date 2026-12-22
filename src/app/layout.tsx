@@ -42,6 +42,9 @@ export const metadata: Metadata = {
     "n8n",
     "Portfólio",
   ],
+  // Previews da Vercel (branches e PRs) não devem ser indexados pelo Google.
+  // VERCEL_ENV é definido pela Vercel; fora dela (ex.: Docker) fica indefinido.
+  robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : undefined,
   authors: [{ name: profile.name, url: profile.github }],
   creator: profile.name,
   openGraph: {
