@@ -66,7 +66,7 @@ Todo o conteúdo é orientado a dados — não precisa mexer nos componentes:
   - `private: true` → mostra o selo "Repositório privado" e omite o link;
   - `highlight: true` → destaca o card;
   - `metrics` → grade de números reais extraídos do código;
-  - `systems` → lista expansível de módulos (usada no Ideias.dev.br, com 20 sistemas).
+  - `systems` → lista expansível de módulos (usada no Ideias.dev.br, com 5 sistemas).
 - **Tecnologias:** `src/data/tech.ts` — cada item é um ícone do pacote `simple-icons`,
   agrupado em Frontend, Backend, Banco de dados, Automação & Dados, DevOps & Infra e Ferramentas.
 

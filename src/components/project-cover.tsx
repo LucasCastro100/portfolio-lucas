@@ -95,7 +95,7 @@ const bar = "rounded-full bg-foreground/10";
 function Modules({ project }: { project: Project }) {
   const items = project.systems?.slice(0, 12) ?? Array.from({ length: 12 }, () => null);
   return (
-    <div className="grid h-full grid-cols-4 gap-[4%]">
+    <div className={cn("grid h-full gap-[4%]", items.length > 6 ? "grid-cols-4" : "grid-cols-3")}>
       {items.map((system, i) => (
         <div
           key={system?.name ?? i}
