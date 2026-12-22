@@ -86,7 +86,7 @@ export function Lanyard({ className }: { className?: string }) {
           onClick={() => setFlipped((v) => !v)}
           aria-label={flipped ? "Mostrar a frente do crachá" : "Girar o crachá e ver o verso"}
           aria-pressed={flipped}
-          className="group grid size-11 place-items-center rounded-full border border-copper/50 bg-background/80 text-copper backdrop-blur transition-colors hover:bg-copper hover:text-background"
+          className="group grid size-11 place-items-center rounded-full border border-neon/50 bg-background/80 text-neon backdrop-blur transition-colors hover:bg-neon hover:text-background"
         >
           <RotateCw
             className={cn(

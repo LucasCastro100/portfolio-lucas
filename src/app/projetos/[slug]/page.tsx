@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   <span className="flex gap-1.5" aria-hidden>
                     <span className="size-2.5 rounded-full bg-red-400/70" />
                     <span className="size-2.5 rounded-full bg-amber-400/70" />
-                    <span className="size-2.5 rounded-full bg-emerald-400/70" />
+                    <span className="size-2.5 rounded-full bg-neon-3/70" />
                   </span>
                   <span className="truncate rounded-md border border-line px-3 py-1 font-mono text-xs text-muted">
                     {domain}

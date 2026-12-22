@@ -6,8 +6,7 @@ export function Experience() {
   return (
     <Section id="experiencia">
       <SectionHeading
-        eyebrow="Experiência"
-        title="Trajetória profissional"
+        title="Trajetória"
         description="Atuação full-stack em agências, projetos próprios e produtos SaaS em produção."
       />
 
@@ -16,13 +15,14 @@ export function Experience() {
           <li key={`${exp.company}-${exp.period}`} className="ml-6 pb-10 last:pb-0">
             <span
               className={`absolute -left-[7px] mt-1.5 size-3 rounded-full border-2 border-background ${
-                exp.current ? "bg-emerald-400" : "bg-muted/50"
+                exp.current ? "bg-neon-3" : "bg-muted/50"
               }`}
             />
             <StaggerItem index={index}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
-                  {exp.role} · <span className="text-accent">{exp.company}</span>
+                  {exp.role}{" "}
+                  <span className="text-neon">em {exp.company}</span>
                 </h3>
                 <span className="font-mono text-xs text-muted/70">{exp.period}</span>
               </div>

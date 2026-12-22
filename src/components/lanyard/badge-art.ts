@@ -8,12 +8,13 @@ export const BADGE_W = 800;
 export const BADGE_H = 1125;
 
 const C = {
-  mask: "#0b2a21",
-  surface: "#103629",
-  silk: "#edebe0",
-  dim: "#9db3a8",
-  copper: "#d9a54c",
-  led: "#6ee7a0",
+  mask: "#07090e",
+  surface: "#0d121b",
+  silk: "#e6edf3",
+  dim: "#8b98a9",
+  neon: "#22e5ff",
+  led: "#a6ff4d",
+  pink: "#ff4fd8",
 };
 
 export const backStack = ["Next.js · React · TypeScript", "Laravel · Node.js · Python", "Docker · CI/CD · n8n"];
@@ -59,7 +60,7 @@ function base(ctx: CanvasRenderingContext2D, light = false) {
   ctx.clip();
 
   // Pads de placa de circuito
-  ctx.fillStyle = light ? "rgba(11,42,33,0.08)" : "rgba(237,235,224,0.07)";
+  ctx.fillStyle = light ? "rgba(7,9,14,0.07)" : "rgba(230,237,243,0.06)";
   for (let y = 24; y < BADGE_H; y += 32) {
     for (let x = 24; x < BADGE_W; x += 32) {
       ctx.beginPath();
@@ -69,7 +70,7 @@ function base(ctx: CanvasRenderingContext2D, light = false) {
   }
 
   // Trilhas de cobre decorativas no rodapé
-  ctx.strokeStyle = light ? "rgba(180,128,40,0.55)" : "rgba(217,165,76,0.35)";
+  ctx.strokeStyle = light ? "rgba(14,116,144,0.45)" : "rgba(34,229,255,0.35)";
   ctx.lineWidth = 4;
   ctx.lineCap = "round";
   const traces: [number, number, number][] = [
@@ -91,7 +92,7 @@ function base(ctx: CanvasRenderingContext2D, light = false) {
 
   // Furo do clipe
   roundRect(ctx, BADGE_W / 2 - 90, 44, 180, 30, 15);
-  ctx.fillStyle = light ? "rgba(11,42,33,0.35)" : "rgba(0,0,0,0.45)";
+  ctx.fillStyle = light ? "rgba(7,9,14,0.3)" : "rgba(0,0,0,0.45)";
   ctx.fill();
   ctx.restore();
 }
@@ -115,8 +116,8 @@ export function drawFront(ctx: CanvasRenderingContext2D, a: Assets) {
   base(ctx, true);
   const pad = 72;
 
-  text(ctx, "Credencial", pad, 150, `500 26px ${a.mono}`, "#9a6a1c");
-  text(ctx, "dev full stack", BADGE_W - pad - ctx.measureText("dev full stack").width, 150, `500 26px ${a.mono}`, "#4b6358");
+  text(ctx, "Credencial", pad, 150, `500 26px ${a.mono}`, "#0e7490");
+  text(ctx, "dev full stack", BADGE_W - pad - ctx.measureText("dev full stack").width, 150, `500 26px ${a.mono}`, "#475569");
 
   // Foto
   const size = BADGE_W - pad * 2;
@@ -139,57 +140,66 @@ export function drawFront(ctx: CanvasRenderingContext2D, a: Assets) {
   const nameY = top + size * 0.92 + 100;
   text(ctx, "Lucas", pad, nameY, `800 84px ${a.display}`, C.mask, "expanded");
   text(ctx, "Oliveira", pad, nameY + 84, `800 84px ${a.display}`, C.mask, "expanded");
-  text(ctx, profile.role, pad, nameY + 140, `600 32px ${a.display}`, "#9a6a1c");
+  text(ctx, profile.role, pad, nameY + 140, `600 32px ${a.display}`, "#0e7490");
 }
 
 export function drawBack(ctx: CanvasRenderingContext2D, a: Assets) {
   base(ctx);
-  const pad = 72;
-
-  text(ctx, "No dia a dia", pad, 200, `500 26px ${a.mono}`, C.copper);
-  backStack.forEach((line, i) => {
-    text(ctx, line, pad, 270 + i * 58, `600 38px ${a.display}`, C.silk);
-  });
-
-  text(ctx, "Onde me achar", pad, 520, `500 26px ${a.mono}`, C.copper);
-  const links = [
-    `github.com/${profile.githubUser}`,
-    "linkedin.com/in/lucas-oliveira",
-    profile.phone,
+  const pad = 64;
+  const font = `400 27px ${a.mono}`;
+  type Seg = [string, string];
+  const k = C.pink, f = C.neon, str = C.led, t = C.silk, d = C.dim;
+  const lines: Seg[][] = [
+    [["// lucas.config.ts", d]],
+    [],
+    [["export const ", k], ["lucas", f], [" = {", t]],
+    [["  role", t], [": ", d], ['"full stack"', str], [",", d]],
+    [["  front", t], [": [", d], ['"Next.js"', str], [", ", d], ['"React"', str], ["],", d]],
+    [["  back", t], [": [", d], ['"Laravel"', str], [", ", d], ['"Node"', str], ["],", d]],
+    [["  infra", t], [": [", d], ['"Docker"', str], [", ", d], ['"n8n"', str], ["],", d]],
+    [["  github", t], [": ", d], [`"${profile.githubUser}"`, str], [",", d]],
+    [["  local", t], [": ", d], ['"Uberaba, MG"', str], [",", d]],
+    [["  disponivel", t], [": ", d], ["true", k], [",", d]],
+    [["};", t]],
   ];
-  links.forEach((line, i) => {
-    text(ctx, line, pad, 584 + i * 52, `400 30px ${a.mono}`, C.silk);
+  lines.forEach((line, i) => {
+    const y = 190 + i * 46;
+    text(ctx, String(i + 1).padStart(2, " "), pad - 20, y, font, "rgba(139,152,169,0.45)");
+    let x = pad + 32;
+    for (const [value, color] of line) {
+      text(ctx, value, x, y, font, color);
+      x += ctx.measureText(value).width;
+    }
   });
 
   // Status
-  roundRect(ctx, pad, 790, BADGE_W - pad * 2, 104, 52);
-  ctx.fillStyle = "rgba(110,231,160,0.1)";
+  roundRect(ctx, pad, 760, BADGE_W - pad * 2, 104, 52);
+  ctx.fillStyle = "rgba(166,255,77,0.08)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(110,231,160,0.45)";
+  ctx.strokeStyle = "rgba(166,255,77,0.45)";
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.beginPath();
-  ctx.arc(pad + 52, 842, 11, 0, Math.PI * 2);
+  ctx.arc(pad + 52, 812, 11, 0, Math.PI * 2);
   ctx.fillStyle = C.led;
   ctx.shadowColor = C.led;
   ctx.shadowBlur = 18;
   ctx.fill();
   ctx.shadowBlur = 0;
-  text(ctx, "Disponível para projetos", pad + 86, 853, `600 32px ${a.display}`, C.silk);
-
-  text(ctx, profile.location, pad, 960, `400 26px ${a.mono}`, C.dim);
+  text(ctx, "Disponível para projetos", pad + 86, 823, `600 32px ${a.display}`, C.silk);
+  text(ctx, profile.phone, pad, 940, `400 26px ${a.mono}`, C.dim);
 }
 
 /** Faixa do cordão: texto repetido em cobre sobre o verde. */
 export function drawStrap(ctx: CanvasRenderingContext2D, a: Assets, w: number, h: number) {
-  ctx.fillStyle = "#12382c";
+  ctx.fillStyle = "#0d121b";
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "rgba(217,165,76,0.9)";
+  ctx.fillStyle = "rgba(34,229,255,0.9)";
   ctx.fillRect(0, 0, w, 4);
   ctx.fillRect(0, h - 4, w, 4);
   ctx.font = `700 ${Math.round(h * 0.5)}px ${a.display}`;
   ctx.fontStretch = "expanded";
-  ctx.fillStyle = C.copper;
+  ctx.fillStyle = C.neon;
   ctx.textBaseline = "middle";
   ctx.fillText("LUCAS OLIVEIRA  ◆  FULL STACK  ◆  ", 16, h / 2 + 2);
 }

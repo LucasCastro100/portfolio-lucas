@@ -42,9 +42,7 @@ export type ProjectCover = {
 const covers: Record<string, ProjectCover> = {
   "ideias-dev": { hue: 75, variant: "modules" },
   clubset: { hue: 20, variant: "browser" },
-  "control-school-front": { hue: 160, variant: "dashboard" },
-  "control-school-back": { hue: 160, variant: "terminal" },
-  "control-school": { hue: 140, variant: "dashboard" },
+  "control-school": { hue: 160, variant: "dashboard" },
   odontopro: { hue: 210, variant: "calendar" },
   neurocomunicacao: { hue: 300, variant: "browser" },
   "calendario-unificado": { hue: 250, variant: "calendar" },
@@ -66,7 +64,7 @@ export const projects: Project[] = [
     name: "Ideias.dev.br",
     tagline: "Plataforma multi-sistema com 20 módulos de gestão",
     description:
-      "Plataforma que hospeda 20 sistemas de gestão independentes dentro de um único codebase Laravel 12 + Livewire 3. Cada módulo tem rotas, models, migrations e telas próprias, isolados por usuário via system_id + middleware de acesso — sem virar um monolito ingovernável. Tem ainda uma vitrine pública (/projetos) que apresenta e vende os sistemas, e um painel de super admin que enxerga todos.",
+      "Plataforma que hospeda 20 sistemas de gestão independentes dentro de um único codebase Laravel 12 + Livewire 3. Cada módulo tem rotas, models, migrations e telas próprias, isolados por usuário via system_id + middleware de acesso, sem virar um monolito ingovernável. Tem ainda uma vitrine pública (/projetos) que apresenta e vende os sistemas, e um painel de super admin que enxerga todos.",
     category: "Full-Stack",
     stack: [
       "Laravel 12",
@@ -82,7 +80,7 @@ export const projects: Project[] = [
     highlight: true,
     period: "jul/2025 – atual",
     systems: [
-      { icon: "🎯", name: "TBR — Eventos" },
+      { icon: "🎯", name: "TBR Eventos" },
       { icon: "💰", name: "Financeiro" },
       { icon: "👥", name: "Clientes & Planos" },
       { icon: "💼", name: "Vagas de Emprego" },
@@ -126,52 +124,32 @@ export const projects: Project[] = [
     period: "em andamento",
   },
   {
-    slug: "control-school-front",
-    name: "Control School — Frontend",
-    tagline: "Gestão escolar com automação de cadastro e web scraping",
+    slug: "control-school",
+    name: "Control School",
+    tagline: "Gestão das escolas atendidas pela empresa, com cadastro automatizado",
     description:
-      "Painel de gestão das unidades escolares atendidas pela empresa: escolas, turmas, salas, alunos, horários, itens (tapetes/tecnologias), times TBR e múltiplos anos letivos. Faz proxy para a API Laravel, exporta Excel e usa animações/3D com GSAP e React Three Fiber. Também importa planilhas .xlsx, insere alunos no MundoZ via Playwright e gera cards de acesso em PDF.",
+      "Sistema completo para gerir as unidades escolares atendidas pela empresa: escolas, turmas, salas, alunos, horários, itens pedagógicos (tapetes e tecnologias), times TBR e vários anos letivos, com acesso por perfil. Importa planilhas .xlsx, cadastra os alunos automaticamente na plataforma MundoZ via web scraping e gera os cards de acesso em PDF. Começou como um protótipo só no navegador e evoluiu para painel web com API própria.",
     category: "Full-Stack",
     stack: [
       "Next.js 16",
       "React 19",
       "TypeScript",
       "Tailwind CSS",
-      "Framer Motion",
+      "Laravel 13",
+      "Sanctum",
+      "Playwright",
       "GSAP",
       "React Three Fiber",
-      "Playwright",
     ],
-    private: true,
-    highlight: true,
-    period: "jun/2026 – atual",
-  },
-  {
-    slug: "control-school-back",
-    name: "Control School — API",
-    tagline: "Backend Laravel 13 + Sanctum do painel escolar",
-    description:
-      "API do Control School com autenticação por token, papéis por perfil e endpoints para escolas, turmas, alunos, horários e rotinas de importação de dados.",
-    category: "Full-Stack",
-    stack: ["Laravel 13", "Sanctum", "PHP"],
-    private: true,
-    period: "jun/2026 – atual",
-  },
-  {
-    slug: "control-school",
-    name: "Control School (primeira versão)",
-    tagline: "Versão inicial do sistema multi-escolar",
-    description:
-      "Primeira versão do gerenciador de escolas: cadastro de escolas, turmas, salas, alunos, horários e itens pedagógicos, com persistência local via localStorage.",
-    category: "Frontend",
-    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"],
     links: [
       {
-        label: "GitHub",
+        label: "Primeira versão no GitHub",
         url: "https://github.com/LucasCastro100/control-school",
       },
     ],
-    period: "2026",
+    private: true,
+    highlight: true,
+    period: "2026 – atual",
   },
   {
     slug: "odontopro",
@@ -190,7 +168,6 @@ export const projects: Project[] = [
       "pnpm",
     ],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/odontopro" }],
-    highlight: true,
     period: "em desenvolvimento",
   },
   {
@@ -242,7 +219,7 @@ export const projects: Project[] = [
     name: "register-students",
     tagline: "Automação de cadastro em paralelo com Selenium",
     description:
-      "Automação que lê uma planilha Excel, abre vários navegadores Chrome em paralelo (ThreadPoolExecutor), preenche o formulário de cadastro e gera um cartão de login em PDF por aluno — protegida por lock para evitar conflito de escrita no Excel.",
+      "Automação que lê uma planilha Excel, abre vários navegadores Chrome em paralelo (ThreadPoolExecutor), preenche o formulário de cadastro e gera um cartão de login em PDF por aluno, protegida por lock para evitar conflito de escrita no Excel.",
     category: "Automação",
     stack: [
       "Python 3",
@@ -264,9 +241,9 @@ export const projects: Project[] = [
   {
     slug: "datafi",
     name: "DataFi",
-    tagline: "App de gestão de marketing",
+    tagline: "Gestão de clientes integrada a WhatsApp, Meta e Google",
     description:
-      "App de gestão de marketing para agências: dashboards com métricas de campanhas (Meta e Google), relatórios por cliente com editor, integração com WhatsApp, alertas e exportação de overview, além de autenticação (incluindo login social) e assinatura via checkout.",
+      "Plataforma para agências controlarem a gestão dos seus clientes num só lugar: conecta WhatsApp, Meta Ads e Google Ads, reúne as métricas das campanhas em dashboards, gera relatórios por cliente com editor próprio e dispara alertas. Tem login social e assinatura via checkout. Faço parte do time que desenvolve o produto.",
     category: "Frontend",
     stack: [
       "Next.js",
@@ -275,15 +252,19 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Auth.js",
       "Recharts",
+      "WhatsApp API",
+      "Meta Ads API",
+      "Google Ads API",
     ],
     private: true,
+    highlight: true,
   },
   {
     slug: "style-hub",
     name: "Style Hub",
     tagline: "Hub de bibliotecas UI com sandbox de componentes",
     description:
-      "Diretório de bibliotecas e ferramentas de UI com sandbox e previews interativos — reúne e documenta componentes reutilizáveis para acelerar a escolha em novos projetos.",
+      "Diretório de bibliotecas e ferramentas de UI com sandbox e previews interativos. Reúne e documenta componentes reutilizáveis para acelerar a escolha em novos projetos.",
     category: "Frontend",
     stack: ["Next.js 16", "React", "Framer Motion", "Tailwind CSS", "shadcn/ui"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/style-hub" }],
@@ -333,7 +314,7 @@ export const projects: Project[] = [
     name: "Cola Componente",
     tagline: "Referência de componentes para copiar e colar",
     description:
-      "Coleção de guias em Markdown cobrindo botões, cards, modais/CRUD, formulários, listas, avatares, dropdowns e providers — implementações prontas usadas como referência no dia a dia.",
+      "Coleção de guias em Markdown cobrindo botões, cards, modais/CRUD, formulários, listas, avatares, dropdowns e providers. Implementações prontas usadas como referência no dia a dia.",
     category: "Frontend",
     stack: ["Next.js", "Tailwind CSS", "shadcn/ui", "Markdown"],
     links: [
@@ -403,7 +384,7 @@ export const projects: Project[] = [
   },
   {
     slug: "icm",
-    name: "ICM — Painel e Automações",
+    name: "ICM: Painel e Automações",
     tagline: "Gestão de membros, presença e mensagens",
     description:
       "Painel para gestão de membros, presença, aniversariantes e envio diário de mensagens pelo WhatsApp via Evolution API. A API em FastAPI/SQLModel alimenta o frontend Next.js e cuida das rotinas agendadas.",
@@ -455,7 +436,7 @@ export const projects: Project[] = [
   {
     slug: "portfolio-lucas",
     name: "Portfólio",
-    tagline: "Este site — projetos, stacks e animações",
+    tagline: "Este site: projetos, stacks e animações",
     description:
       "Portfólio pessoal que lista projetos, stacks e experiência, com animações de entrada e cards com efeito 3D que reagem ao cursor, além de páginas de detalhe preparadas para mostrar o site de cada projeto.",
     category: "Frontend",
@@ -476,7 +457,7 @@ export const projects: Project[] = [
     name: "Perfil GitHub",
     tagline: "README do perfil com biografia e links",
     description:
-      "README do perfil do GitHub com biografia, stacks, destaques e links para LinkedIn, site e repositórios — a vitrine que apresenta o trabalho antes do portfólio.",
+      "README do perfil do GitHub com biografia, stacks, destaques e links para LinkedIn, site e repositórios. É a vitrine que apresenta o trabalho antes do portfólio.",
     category: "Conteúdo",
     stack: ["Markdown", "GitHub"],
     links: [

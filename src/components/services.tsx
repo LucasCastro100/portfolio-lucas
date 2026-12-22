@@ -15,7 +15,7 @@ const services: Service[] = [
     icon: LayoutIcon,
     title: "Desenvolvimento Full-Stack",
     description:
-      "Sistemas de gestão, marketplaces e SaaS sob medida — do banco de dados à interface.",
+      "Sistemas de gestão, marketplaces e SaaS sob medida, do banco de dados à interface.",
     items: [
       "Aplicações end-to-end (Next.js, Node.js, Laravel)",
       "APIs, autenticação (2FA/Passkeys) e pagamentos",
@@ -48,8 +48,7 @@ export function Services() {
   return (
     <Section id="servicos">
       <SectionHeading
-        eyebrow="Serviços"
-        title="Desenvolvimento Full-Stack & Automação"
+        title="O que eu faço"
         description="Atuo em todas as etapas do ciclo de software: da concepção do produto e arquitetura da aplicação ao deploy em produção e automação de processos estratégicos."
       />
 

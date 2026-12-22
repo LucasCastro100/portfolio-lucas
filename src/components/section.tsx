@@ -1,3 +1,5 @@
+import { SplitTitle } from "./ui/split-title";
+
 export function Section({
   id,
   children,
@@ -9,28 +11,28 @@ export function Section({
 }) {
   return (
     <section id={id} className={`scroll-mt-24 ${className}`}>
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">{children}</div>
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-28">{children}</div>
     </section>
   );
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
 }) {
   return (
-    <div className="mb-10 max-w-2xl">
-      <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+    <div className="mb-12 max-w-2xl sm:mb-16">
+      <SplitTitle
+        as="h2"
+        inView
+        text={title}
+        className="font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.95]"
+      />
       {description ? (
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
           {description}
         </p>
       ) : null}

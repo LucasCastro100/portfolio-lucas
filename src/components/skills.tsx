@@ -8,8 +8,7 @@ export function Skills() {
   return (
     <Section id="stacks">
       <SectionHeading
-        eyebrow="Stacks"
-        title="Tecnologias que uso no dia a dia"
+        title="Ferramentas do dia a dia"
         description="Desenvolvimento full-stack, automação de processos e infraestrutura ágil em ambientes de produção."
       />
 

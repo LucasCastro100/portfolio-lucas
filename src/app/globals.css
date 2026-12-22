@@ -8,7 +8,9 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-copper: var(--copper);
+  --color-neon: var(--neon);
+  --color-neon-2: var(--neon-2);
+  --color-neon-3: var(--neon-3);
   --color-surface: var(--surface);
   --font-sans: var(--font-archivo);
   --font-display: var(--font-archivo);
@@ -16,16 +18,18 @@
 }
 
 :root {
-  /* Placa de circuito: máscara de solda, serigrafia e cobre */
-  --background: #0b2a21;
-  --surface: #103629;
-  --foreground: #edebe0;
-  --card: rgba(237, 235, 224, 0.035);
-  --muted: #9db3a8;
-  --line: rgba(237, 235, 224, 0.1);
-  --accent: #d9a54c;
-  --copper: #d9a54c;
-  --accent-soft: rgba(217, 165, 76, 0.13);
+  /* Editor escuro com destaques neon */
+  --background: #07090e;
+  --surface: #0d121b;
+  --foreground: #e6edf3;
+  --card: rgba(230, 237, 243, 0.03);
+  --muted: #8b98a9;
+  --line: rgba(230, 237, 243, 0.08);
+  --accent: #22e5ff;
+  --neon: #22e5ff;
+  --neon-2: #ff4fd8;
+  --neon-3: #a6ff4d;
+  --accent-soft: rgba(34, 229, 255, 0.12);
 }
 
 * {
@@ -46,7 +50,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #0b2a21;
+  color: #07090e;
 }
 
 /* Scrollbar */
@@ -65,6 +69,12 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.neon-glow {
+  text-shadow:
+    0 0 18px rgba(34, 229, 255, 0.45),
+    0 0 2px rgba(34, 229, 255, 0.8);
+}
+
 /* Títulos: Archivo expandido e pesado */
 @utility font-display {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -74,7 +84,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--neon);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -230,6 +240,26 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-badge-swing {
+    animation: none !important;
+  }
+}
+
+/* Código do fundo rolando para cima */
+@keyframes code-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-code-scroll {
+  animation: code-scroll 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-code-scroll {
     animation: none !important;
   }
 }

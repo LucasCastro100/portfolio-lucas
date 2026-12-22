@@ -232,7 +232,7 @@ function Band({ textures, flipped }: { textures: Textures; flipped: boolean }) {
             }}
           >
             <RoundedBox args={[CARD_W, CARD_H, 0.03]} radius={0.06} smoothness={4}>
-              <meshPhysicalMaterial color="#0b2a21" roughness={0.5} clearcoat={1} clearcoatRoughness={0.2} />
+              <meshPhysicalMaterial color="#07090e" roughness={0.5} clearcoat={1} clearcoatRoughness={0.2} />
             </RoundedBox>
             <mesh position={[0, 0, 0.0155]}>
               <planeGeometry args={[CARD_W, CARD_H]} />
@@ -257,7 +257,7 @@ function Band({ textures, flipped }: { textures: Textures; flipped: boolean }) {
             {/* Clipe metálico */}
             <mesh position={[0, ANCHOR_Y - 0.06, 0]}>
               <boxGeometry args={[0.26, 0.14, 0.06]} />
-              <meshStandardMaterial color="#d9a54c" metalness={1} roughness={0.25} />
+              <meshStandardMaterial color="#9aa4b2" metalness={1} roughness={0.2} />
             </mesh>
           </group>
         </RigidBody>
@@ -287,9 +287,9 @@ function Scene({ flipped, onReady }: { flipped: boolean; onReady?: () => void })
         {textures ? <Band textures={textures} flipped={flipped} /> : null}
       </Physics>
       <Environment resolution={256}>
-        <color attach="background" args={["#0b2a21"]} />
+        <color attach="background" args={["#07090e"]} />
         <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-        <Lightformer intensity={3} color="#d9a54c" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+        <Lightformer intensity={3} color="#22e5ff" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
         <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
         <Lightformer intensity={8} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
       </Environment>

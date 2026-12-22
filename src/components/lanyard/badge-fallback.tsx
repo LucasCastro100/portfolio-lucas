@@ -10,8 +10,8 @@ import { backStack } from "./badge-art";
 export function BadgeFallback({ flipped, swing }: { flipped: boolean; swing: boolean }) {
   return (
     <div className={cn("flex flex-col items-center", swing && "animate-badge-swing")}>
-      <div aria-hidden className="h-24 w-7 border-x-2 border-copper/80 bg-[#12382c]" />
-      <div aria-hidden className="-mt-1 h-4 w-10 rounded-sm bg-copper" />
+      <div aria-hidden className="h-24 w-7 border-x-2 border-neon/80 bg-surface" />
+      <div aria-hidden className="-mt-1 h-4 w-10 rounded-sm bg-neon" />
       <div className="mt-1 w-64 [perspective:1200px] sm:w-72">
         <div
           className={cn(
@@ -21,8 +21,8 @@ export function BadgeFallback({ flipped, swing }: { flipped: boolean; swing: boo
         >
           <Face light>
             <div className="flex justify-between font-mono text-[11px]">
-              <span className="text-[#9a6a1c]">Credencial</span>
-              <span className="text-[#4b6358]">dev full stack</span>
+              <span className="text-[#0e7490]">Credencial</span>
+              <span className="text-[#475569]">dev full stack</span>
             </div>
             <div className="relative mt-3 aspect-[1/0.92] overflow-hidden rounded-xl border-2 border-background">
               <Image
@@ -39,23 +39,23 @@ export function BadgeFallback({ flipped, swing }: { flipped: boolean; swing: boo
               <br />
               Oliveira
             </p>
-            <p className="mt-2 text-sm font-semibold text-[#9a6a1c]">{profile.role}</p>
+            <p className="mt-2 text-sm font-semibold text-[#0e7490]">{profile.role}</p>
           </Face>
           <Face back>
-            <p className="font-mono text-[11px] text-copper">No dia a dia</p>
+            <p className="font-mono text-[11px] text-neon">No dia a dia</p>
             <ul className="mt-2 space-y-1 text-sm font-semibold">
               {backStack.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <p className="mt-6 font-mono text-[11px] text-copper">Onde me achar</p>
+            <p className="mt-6 font-mono text-[11px] text-neon">Onde me achar</p>
             <ul className="mt-2 space-y-1 font-mono text-xs">
               <li>github.com/{profile.githubUser}</li>
               <li>linkedin.com/in/lucas-oliveira</li>
               <li>{profile.phone}</li>
             </ul>
-            <p className="mt-6 flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-300/10 px-3 py-2 text-sm font-semibold">
-              <span className="size-2 rounded-full bg-emerald-300 shadow-[0_0_10px] shadow-emerald-300" />
+            <p className="mt-6 flex items-center gap-2 rounded-full border border-neon-3/40 bg-neon-3/10 px-3 py-2 text-sm font-semibold">
+              <span className="size-2 rounded-full bg-neon-3 shadow-[0_0_10px] shadow-neon-3" />
               Disponível para projetos
             </p>
             <p className="mt-auto font-mono text-[11px] text-muted">{profile.location}</p>
@@ -84,7 +84,7 @@ function Face({
       )}
       style={{
         backgroundImage: `radial-gradient(circle at center, ${
-          light ? "rgba(11,42,33,0.08)" : "rgba(237,235,224,0.08)"
+          light ? "rgba(7,9,14,0.07)" : "rgba(230,237,243,0.06)"
         } 1px, transparent 1.4px)`,
         backgroundSize: "16px 16px",
       }}

@@ -13,8 +13,8 @@ export function Hero() {
           <Reveal>
             <p className="inline-flex items-center gap-2 text-sm text-muted">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-300/60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-300" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-neon-3/60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-neon-3" />
               </span>
               Disponível para novos projetos
             </p>
@@ -27,7 +27,7 @@ export function Hero() {
           />
 
           <Reveal delay={0.45}>
-            <p className="mt-6 text-lg font-medium text-copper sm:text-xl">
+            <p className="mt-6 text-lg font-medium text-neon sm:text-xl">
               {profile.role}, {profile.headline.toLowerCase()}
             </p>
             <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg">
@@ -39,14 +39,14 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic
                 href="#projetos"
-                className="gap-2 rounded-full bg-copper px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground"
+                className="gap-2 rounded-full bg-neon px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground"
               >
                 Ver projetos
               </Magnetic>
               <Magnetic
                 href={profile.resume}
                 target="_blank"
-                className="gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-copper hover:text-copper"
+                className="gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-neon hover:text-neon"
               >
                 <DownloadIcon className="size-4" />
                 Baixar currículo
@@ -83,7 +83,7 @@ function IconButton({ href, label, children }: { href: string; label: string; ch
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-copper"
+      className="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-foreground/5 hover:text-neon"
     >
       {children}
     </a>

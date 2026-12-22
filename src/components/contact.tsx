@@ -18,7 +18,6 @@ export function Contact() {
           <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/20 blur-3xl" />
           <div className="relative">
             <SectionHeading
-              eyebrow="Contato"
               title="Vamos conversar"
               description="Aberto a oportunidades, freelances e parcerias. Me chama em qualquer um dos canais abaixo."
             />
@@ -36,9 +35,9 @@ export function Contact() {
                 href={profile.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold transition-colors hover:border-emerald-400/60 hover:bg-emerald-400/10"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold transition-colors hover:border-neon-3/60 hover:bg-neon-3/10"
               >
-                <WhatsappIcon className="size-4 text-emerald-400" />
+                <WhatsappIcon className="size-4 text-neon-3" />
                 Chamar no WhatsApp
               </a>
               <a
