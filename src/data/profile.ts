@@ -1,10 +1,12 @@
 export const profile = {
   name: "Lucas Henrique de Castro Oliveira",
   shortName: "Lucas Oliveira",
-  role: "Engenheiro de Software",
-  headline: "Full Stack & Orientador em Tecnologia",
+  role: "Dev Full Stack",
+  headline: "Dev Full Stack, Automação, Análise de Dados, IA e Orientador Pedagógico",
+  /** Áreas de atuação, na ordem em que aparecem no Hero. */
+  areas: ["Dev Full Stack", "Automação", "Análise de Dados", "IA", "Orientador Pedagógico"],
   tagline:
-    "Engenheiro de Software full stack que transforma problemas de negócio em produtos digitais, do banco de dados e das APIs ao frontend, com automações e infraestrutura.",
+    "Desenvolvo sites e sistemas de ponta a ponta, automatizo processos, analiso dados e uso IA para transformar problemas de negócio em produtos digitais. Também oriento professores em tecnologia e robótica nas escolas.",
   location: "Uberaba, MG · Brasil",
   email: "lucascastro121295@gmail.com",
   phone: "+55 (34) 99153-5839",
@@ -16,7 +18,7 @@ export const profile = {
   resume: "/curriculo-lucas-oliveira.pdf",
   githubBio: {
     paragraphs: [
-      "Engenheiro de Software Full Stack com atuação em produtos digitais, automações e tecnologia educacional, do design do banco e das APIs ao frontend e à infraestrutura.",
+      "Dev Full Stack com atuação em sites, sistemas, automações, análise de dados, IA e tecnologia educacional, do design do banco e das APIs ao frontend e à infraestrutura.",
       "Minha trajetória une engenharia de software e cultura maker: robótica, ecossistemas LEGO, Arduino e fabricação digital. Essa mistura me ajuda a traduzir problemas complexos em arquiteturas simples, escaláveis e usáveis.",
       "No desenvolvimento de software, atuo de ponta a ponta: do design do banco de dados e APIs ao frontend responsivo, automações de processos e infraestrutura.",
     ],

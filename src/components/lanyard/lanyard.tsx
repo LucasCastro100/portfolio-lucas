@@ -62,7 +62,7 @@ export function Lanyard({ className }: { className?: string }) {
   return (
     <div className={cn("relative", className)}>
       {mode === "3d" ? (
-        <div className={cn("absolute inset-0 transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}>
+        <div className={cn("absolute inset-y-0 -left-16 -right-10 transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}>
           <SceneBoundary onError={onError}>
             <BadgeScene flipped={flipped} onReady={onReady} />
           </SceneBoundary>

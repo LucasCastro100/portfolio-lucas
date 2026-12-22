@@ -27,9 +27,18 @@ export function Hero() {
           />
 
           <Reveal delay={0.45}>
-            <p className="mt-6 text-lg font-medium text-neon sm:text-xl">
-              {profile.role}, {profile.headline.toLowerCase()}
-            </p>
+            <ul className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-neon sm:text-base">
+              {profile.areas.map((area, i) => (
+                <li key={area} className="flex items-center gap-3">
+                  {i > 0 ? (
+                    <span aria-hidden className="text-muted/50">
+                      /
+                    </span>
+                  ) : null}
+                  {area}
+                </li>
+              ))}
+            </ul>
             <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg">
               {profile.tagline}
             </p>
