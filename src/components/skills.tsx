@@ -9,7 +9,7 @@ export function Skills() {
     <Section id="stacks">
       <SectionHeading
         title="Ferramentas do dia a dia"
-        description="Desenvolvimento full-stack, automação de processos e infraestrutura ágil em ambientes de produção."
+        description="O que uso para criar, publicar e automatizar."
       />
 
       <Reveal className="mb-10">

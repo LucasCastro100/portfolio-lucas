@@ -6,7 +6,7 @@ export const profile = {
   /** Áreas de atuação, na ordem em que aparecem no Hero. */
   areas: ["Dev Full Stack", "Automação", "Análise de Dados", "IA", "Orientador Pedagógico"],
   tagline:
-    "Desenvolvo sites e sistemas de ponta a ponta, automatizo processos, analiso dados e uso IA para transformar problemas de negócio em produtos digitais. Também oriento professores em tecnologia e robótica nas escolas.",
+    "Faço sites e sistemas sob medida, automatizo o trabalho repetitivo e ajudo professores a levar a robótica para a sala de aula.",
   location: "Uberaba, MG · Brasil",
   email: "lucascastro121295@gmail.com",
   phone: "+55 (34) 99153-5839",
@@ -18,11 +18,11 @@ export const profile = {
   resume: "/curriculo-lucas-oliveira.pdf",
   githubBio: {
     paragraphs: [
-      "Dev Full Stack com atuação em sites, sistemas, automações, análise de dados, IA e tecnologia educacional, do design do banco e das APIs ao frontend e à infraestrutura.",
-      "Minha trajetória une engenharia de software e cultura maker: robótica, ecossistemas LEGO, Arduino e fabricação digital. Essa mistura me ajuda a traduzir problemas complexos em arquiteturas simples, escaláveis e usáveis.",
-      "No desenvolvimento de software, atuo de ponta a ponta: do design do banco de dados e APIs ao frontend responsivo, automações de processos e infraestrutura.",
+      "Trabalho com sites e sistemas desde 2018. Cuido do projeto inteiro: telas, banco de dados, integrações e publicação.",
+      "Também sou orientador pedagógico. Visito escolas, ensino professores a programar com Lego e Arduino e participo da organização do Torneio Brasil de Robótica.",
+      "Explicar tecnologia para quem não é da área faz parte do meu trabalho. Por isso faço telas simples, que dá para usar sem manual.",
     ],
-    stackLabel: "O que construo e utilizo no dia a dia",
+    stackLabel: "O que uso no dia a dia",
     stack: [
       { label: "Frontend", value: "React, Next.js, TypeScript, Tailwind CSS" },
       { label: "Backend & APIs", value: "Node.js, NestJS, Laravel, Python, REST APIs" },
@@ -30,7 +30,7 @@ export const profile = {
       { label: "Maker & Hardware", value: "Prototipagem, Arduino, Corte a Laser, Impressão 3D" },
     ],
     closing:
-      "Aberto a conexões, novos projetos e trocas sobre engenharia de software, automação e educação tecnológica.",
+      "Tem um projeto ou uma ideia? Me chama.",
   },
 } as const;
 
@@ -50,14 +50,14 @@ export const experiences: Experience[] = [
     period: "mar/2020 – atual",
     current: true,
     description:
-      "Desenvolvimento de sistemas, sites e landing pages para clientes, atuando de ponta a ponta.",
+      "Sites, sistemas e landing pages para clientes, do começo à publicação.",
     highlights: [
-      "Arquitetura do SaaS IdeiasDev: 5 sistemas de gestão num único codebase Laravel/Livewire, com foco em torneios de robótica (cronograma, notas e telão) e gestão de fisioterapia.",
-      "DataFi: app de gestão de marketing, com dashboards de métricas de campanhas (Meta e Google), relatórios por cliente e integração com WhatsApp.",
-      "Clubset: plataforma para videomakers com permutas e troca de serviços, créditos e assinaturas via Stripe (2FA e Passkeys).",
-      "Neuro Comunicação: plataforma de cursos EAD focada em PNL, com certificados em PDF e checkout via Stripe.",
-      "Control School: painel das escolas atendidas pela empresa, com automação de cadastro e inserção de dados via web scraping (Playwright).",
-      "Automações com n8n: fluxos que integram APIs e sistemas internos e eliminam tarefas manuais repetitivas.",
+      "IdeiasDev: plataforma com 5 sistemas. O principal organiza torneios de robótica, do cronograma ao telão de notas.",
+      "DataFi: mostra para agências o resultado dos anúncios no Meta e no Google e gera relatórios por cliente.",
+      "Clubset: videomakers trocam e vendem serviços e equipamentos entre si.",
+      "Neuro Comunicação: cursos online de PNL, com pagamento pelo site e certificado em PDF.",
+      "Control School: organiza escolas, turmas e alunos e faz sozinho o cadastro que antes era digitado.",
+      "Automações com n8n: ligam um sistema ao outro e acabam com tarefas repetitivas.",
     ],
   },
   {
@@ -66,10 +66,10 @@ export const experiences: Experience[] = [
     period: "fev/2021 – atual",
     current: true,
     description:
-      "Orientação de professores em programação com Lego, Matata, Arduino e Tinkercad durante visitas a escolas.",
+      "Visito escolas e ensino professores a programar com Lego, Matata, Arduino e Tinkercad.",
     highlights: [
-      "Captação de juízes e feedback no evento Torneio Brasil de Robótica, atuando também na organização do evento e no suporte às equipes.",
-      "Apoio na construção e programação de robôs nas escolas parceiras.",
+      "No Torneio Brasil de Robótica, ajudo na organização, convido juízes e dou suporte às equipes.",
+      "Ajudo as escolas parceiras a montar e programar os robôs.",
     ],
   },
   {
@@ -77,14 +77,14 @@ export const experiences: Experience[] = [
     role: "Desenvolvedor Full-Stack (Adonis | Angular)",
     period: "out/2019 – mar/2020",
     description:
-      "Desenvolvimento de um SaaS para gestão e controle de empresas utilizando Adonis e Angular.",
+      "Sistema de gestão para empresas, feito com Adonis e Angular.",
   },
   {
     company: "Companhia da Mídia",
     role: "Desenvolvedor Full-Stack PHP",
     period: "out/2018 – out/2019",
     description:
-      "Desenvolvimento de sites com PHP e JavaScript, inserção de conteúdo e campanhas de marketing com Google Ads.",
+      "Sites em PHP e JavaScript, conteúdo e campanhas no Google Ads.",
   },
 ];
 

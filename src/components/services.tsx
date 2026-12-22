@@ -13,33 +13,33 @@ type Service = {
 const services: Service[] = [
   {
     icon: LayoutIcon,
-    title: "Desenvolvimento Full-Stack",
+    title: "Sites e sistemas",
     description:
-      "Sistemas de gestão, marketplaces e SaaS sob medida, do banco de dados à interface.",
+      "Sob medida para o que você precisa, do site simples ao sistema de gestão.",
     items: [
-      "Aplicações end-to-end (Next.js, Node.js, Laravel)",
-      "APIs, autenticação (2FA/Passkeys) e pagamentos",
-      "Dashboards, relatórios e integrações",
+      "Next.js, Node.js e Laravel",
+      "Login seguro e pagamento online",
+      "Painéis, relatórios e integrações",
     ],
   },
   {
     icon: ServerIcon,
-    title: "DevOps & Infra",
-    description: "Coloco no ar, mantenho e escalo: containerização, CI/CD e operação.",
+    title: "Publicação e servidores",
+    description: "Coloco no ar e mantenho funcionando.",
     items: [
-      "Docker e ambientes reproduzíveis",
-      "CI/CD com GitHub Actions",
-      "Linux, Nginx/Traefik e Portainer",
+      "Docker",
+      "Testes e publicação automáticos com GitHub Actions",
+      "Linux, Nginx, Traefik e Portainer",
     ],
   },
   {
     icon: BotIcon,
-    title: "Automações & Integrações",
-    description: "Elimino trabalho manual com robôs, scraping e fluxos automatizados.",
+    title: "Automações",
+    description: "O que você faz à mão todo dia, o computador passa a fazer.",
     items: [
-      "Web scraping (Python, Selenium, Playwright)",
-      "Fluxos e integrações com n8n",
-      "Sincronização de dados e relatórios",
+      "Robôs com Python, Selenium e Playwright",
+      "Sistemas conectados com n8n",
+      "Dados e relatórios sempre atualizados",
     ],
   },
 ];
@@ -49,7 +49,7 @@ export function Services() {
     <Section id="servicos">
       <SectionHeading
         title="O que eu faço"
-        description="Atuo em todas as etapas do ciclo de software: da concepção do produto e arquitetura da aplicação ao deploy em produção e automação de processos estratégicos."
+        description="Crio o sistema, coloco no ar e automatizo o que dá trabalho."
       />
 
       <div className="grid gap-5 md:grid-cols-3">

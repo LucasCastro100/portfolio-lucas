@@ -29,7 +29,7 @@ export function Projects() {
     <Section id="projetos">
       <SectionHeading
         title="Trabalhos"
-        description="Sistemas que construí de ponta a ponta. Vários são de clientes e ficam em repositórios privados, então aparecem sem link para o código."
+        description="Sites e sistemas que fiz ou ajudei a fazer. Os de clientes aparecem sem o código, que é privado."
       />
 
       <div className="space-y-16 sm:space-y-24">

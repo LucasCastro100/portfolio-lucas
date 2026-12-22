@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: title,
     template: `%s · ${profile.shortName}`,
   },
-  description: `${profile.headline}. Next.js, Node.js, Laravel e Python, DevOps (Docker, CI/CD) e automação (n8n, Selenium). Portfólio de projetos, stacks e contato.`,
+  description: `${profile.tagline} Veja os projetos e fale comigo.`,
   keywords: [
     "Lucas Oliveira",
     "Desenvolvedor Full-Stack",

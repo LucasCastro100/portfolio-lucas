@@ -65,10 +65,10 @@ export function getCover(project: Project): ProjectCover {
 export const projects: Project[] = [
   {
     slug: "ideias-dev",
-    name: "Ideias.dev.br",
-    tagline: "Plataforma de gestão para torneios de robótica e fisioterapia",
+    name: "IdeiasDev",
+    tagline: "Sistemas para torneios de robótica, clínicas e pequenos negócios",
     description:
-      "Plataforma com 5 sistemas de gestão num único codebase Laravel 13 + Livewire 3, com acesso separado por usuário. O principal organiza torneios de robótica (TBR): cronograma automático de salas e mesas, notas lançadas pelos juízes no celular, telão de notas, ranking e relatórios em PDF. O de fisioterapia reúne empresas, pacientes, evolução e finanças. Completam a plataforma Financeiro, Advocacia e Restaurante e Delivery. Pode ser instalada como aplicativo (PWA).",
+      "Cinco sistemas em um só lugar. O principal cuida de um torneio de robótica inteiro: monta o cronograma, o juiz dá a nota pelo celular e o resultado aparece no telão. O de fisioterapia guarda pacientes, evolução e pagamentos. Os outros são Financeiro, Advocacia, com assistente de IA, e Restaurante, com cardápio e pedido por QR Code. Dá para instalar no celular como aplicativo.",
     category: "Full-Stack",
     stack: [
       "Laravel 13",
@@ -94,9 +94,9 @@ export const projects: Project[] = [
   {
     slug: "clubset",
     name: "Clubset",
-    tagline: "Permutas e troca de serviços para videomakers",
+    tagline: "Onde videomakers trocam serviços e equipamentos",
     description:
-      "Marketplace para videomakers: anúncios de equipamento com moderação, serviços de produção, matches para troca direta/venda/permuta por créditos, livro-razão de créditos, disputas e assinaturas trial/pro/max via Stripe com bloqueio automático por inadimplência. Segurança forte com 2FA (TOTP) e login por Passkey (WebAuthn).",
+      "O videomaker anuncia o equipamento ou o serviço, encontra quem precisa e fecha por troca, venda ou créditos. O site cuida das assinaturas, do saldo de créditos e das disputas. O login aceita biometria e verificação em duas etapas.",
     category: "Full-Stack",
     stack: [
       "Laravel 13",
@@ -117,9 +117,9 @@ export const projects: Project[] = [
   {
     slug: "control-school",
     name: "Control School",
-    tagline: "Gestão das escolas atendidas pela empresa, com cadastro automatizado",
+    tagline: "Escolas, turmas e alunos organizados, com cadastro automático",
     description:
-      "Sistema completo para gerir as unidades escolares atendidas pela empresa: escolas, turmas, salas, alunos, horários, itens pedagógicos (tapetes e tecnologias), times TBR e vários anos letivos, com acesso por perfil. Importa planilhas .xlsx, cadastra os alunos automaticamente na plataforma MundoZ via web scraping e gera os cards de acesso em PDF. Começou como um protótipo só no navegador e evoluiu para painel web com API própria.",
+      "Reúne escolas, turmas, horários, materiais e times de robótica. A lista de alunos entra por planilha, o sistema faz o cadastro deles na plataforma MundoZ sozinho e gera os cartões de acesso em PDF. Começou como um protótipo e virou um painel completo.",
     category: "Full-Stack",
     stack: [
       "Next.js 16",
@@ -147,9 +147,9 @@ export const projects: Project[] = [
   {
     slug: "odontopro",
     name: "OdontoPro",
-    tagline: "SaaS para clínicas odontológicas",
+    tagline: "Agenda e serviços para clínicas odontológicas",
     description:
-      "Plataforma SaaS para clínicas odontológicas: cadastro de profissionais e serviços, agenda e painel administrativo, com autenticação via Auth.js e persistência em PostgreSQL através do Prisma.",
+      "A clínica cadastra os profissionais e os serviços e controla a agenda em um painel.",
     category: "Full-Stack",
     stack: [
       "Next.js 16",
@@ -166,9 +166,9 @@ export const projects: Project[] = [
   {
     slug: "neurocomunicacao",
     name: "Neuro Comunicação Brasil",
-    tagline: "Plataforma de cursos EAD de PNL com certificados",
+    tagline: "Cursos online de PNL, com certificado",
     description:
-      "Plataforma EAD focada em PNL (Programação Neurolinguística), com cursos, módulos e aulas, matrículas, materiais, comentários e dúvidas, avaliações com notas, certificados em PDF e checkout por Stripe. Painéis separados para administrador, professor e aluno, além de um Teste Representacional público com resultado compartilhável.",
+      "O aluno compra o curso, assiste às aulas, tira dúvidas, faz a prova e recebe o certificado em PDF. Professor e administrador têm o próprio painel. O site também tem um teste gratuito, com resultado para compartilhar.",
     category: "Full-Stack",
     stack: [
       "Laravel 11",
@@ -188,9 +188,9 @@ export const projects: Project[] = [
   {
     slug: "calendario-unificado",
     name: "Calendário Unificado",
-    tagline: "Agendas externas unificadas em uma só visão",
+    tagline: "Todas as suas agendas em uma tela",
     description:
-      "Aplicação que unifica agendas de terceiros numa visão única. O backend Laravel expõe a API e faz a integração por OAuth (Socialite); o frontend Next.js renderiza dia, semana, mês e lista com FullCalendar e atualização de dados via TanStack Query.",
+      "Conecta agendas de serviços diferentes e mostra tudo junto, por dia, semana, mês ou lista.",
     category: "Full-Stack",
     stack: [
       "Laravel 12",
@@ -212,9 +212,9 @@ export const projects: Project[] = [
   {
     slug: "register-students",
     name: "register-students",
-    tagline: "Automação de cadastro em paralelo com Selenium",
+    tagline: "Robô que cadastra alunos a partir de uma planilha",
     description:
-      "Automação que lê uma planilha Excel, abre vários navegadores Chrome em paralelo (ThreadPoolExecutor), preenche o formulário de cadastro e gera um cartão de login em PDF por aluno, protegida por lock para evitar conflito de escrita no Excel.",
+      "Lê a planilha, abre vários navegadores ao mesmo tempo, preenche o cadastro e gera um cartão de login em PDF para cada aluno.",
     category: "Automação",
     stack: [
       "Python 3",
@@ -236,9 +236,9 @@ export const projects: Project[] = [
   {
     slug: "datafi",
     name: "DataFi",
-    tagline: "Gestão de clientes integrada a WhatsApp, Meta e Google",
+    tagline: "Resultado dos anúncios de cada cliente em um só lugar",
     description:
-      "Plataforma para agências controlarem a gestão dos seus clientes num só lugar: conecta WhatsApp, Meta Ads e Google Ads, reúne as métricas das campanhas em dashboards, gera relatórios por cliente com editor próprio e dispara alertas. Tem login social e assinatura via checkout. Faço parte do time que desenvolve o produto.",
+      "Feito para agências. Junta os números do Meta Ads e do Google Ads, monta o relatório de cada cliente e avisa quando algo sai do esperado, com integração ao WhatsApp. Faço parte do time que desenvolve o produto.",
     category: "Frontend",
     stack: [
       "Next.js",
@@ -258,9 +258,9 @@ export const projects: Project[] = [
   {
     slug: "style-hub",
     name: "Style Hub",
-    tagline: "Hub de bibliotecas UI com sandbox de componentes",
+    tagline: "Bibliotecas de interface para testar antes de usar",
     description:
-      "Diretório de bibliotecas e ferramentas de UI com sandbox e previews interativos. Reúne e documenta componentes reutilizáveis para acelerar a escolha em novos projetos.",
+      "Reúne bibliotecas de interface com exemplos que funcionam na hora, para escolher mais rápido o que usar em um projeto novo.",
     category: "Frontend",
     stack: ["Next.js 16", "React", "Framer Motion", "Tailwind CSS", "shadcn/ui"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/style-hub" }],
@@ -269,9 +269,9 @@ export const projects: Project[] = [
   {
     slug: "app-financas",
     name: "App Finanças",
-    tagline: "Gestão financeira pessoal com gráficos",
+    tagline: "Controle de gastos com gráficos",
     description:
-      "Sistema de gerenciamento financeiro pessoal: lançamentos de receitas e despesas, categorias e gráficos de evolução, com formulários validados por Zod.",
+      "Anota o que entra e o que sai, separa por categoria e mostra a evolução em gráficos.",
     category: "Frontend",
     stack: [
       "Next.js",
@@ -343,7 +343,7 @@ export const projects: Project[] = [
     name: "RC Studio",
     tagline: "Site institucional de estúdio de produção musical",
     description:
-      "Site institucional da RC Studio (rcstudio.com.br). Páginas montadas no Elementor, com cache LiteSpeed, otimização de imagens, snippets e log de atividade.",
+      "Site da RC Studio, feito em WordPress, com imagens otimizadas para abrir rápido.",
     category: "Frontend",
     stack: ["WordPress", "Elementor", "PHP", "MySQL", "LiteSpeed Cache"],
     site: "https://rcstudio.com.br",
@@ -354,7 +354,7 @@ export const projects: Project[] = [
     name: "LinkedIn Toolkit",
     tagline: "Guias e checklists de otimização de perfil",
     description:
-      "Pacote de guias, checklists e textos prontos para montar um perfil forte no LinkedIn: título, “Sobre”, experiência, habilidades, destaques e métricas reais extraídas do código.",
+      "Guias e textos prontos para montar um bom perfil no LinkedIn, do título às experiências.",
     category: "Conteúdo",
     stack: ["Markdown"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/linkedin" }],
@@ -363,9 +363,9 @@ export const projects: Project[] = [
   {
     slug: "prospectar",
     name: "Prospectar",
-    tagline: "Prospecção local de clientes no Google Maps",
+    tagline: "Encontra empresas sem site no Google Maps",
     description:
-      "Busca negócios por nicho e cidade no Google Maps, separa quem não tem site, quem só tem redes sociais e quem está fora do ar. Pontua as oportunidades, organiza leads num quadro e abre o WhatsApp com uma mensagem pronta. Roda local com Docker, sem chave de API.",
+      "Procura empresas por ramo e cidade e separa quem não tem site ou está com ele fora do ar. Organiza os contatos em um quadro e abre o WhatsApp com a mensagem pronta.",
     category: "Full-Stack",
     stack: [
       "Next.js 16",
@@ -381,9 +381,9 @@ export const projects: Project[] = [
   {
     slug: "icm",
     name: "ICM: Painel e Automações",
-    tagline: "Gestão de membros, presença e mensagens",
+    tagline: "Membros, presença e mensagens no WhatsApp",
     description:
-      "Painel para gestão de membros, presença, aniversariantes e envio diário de mensagens pelo WhatsApp via Evolution API. A API em FastAPI/SQLModel alimenta o frontend Next.js e cuida das rotinas agendadas.",
+      "Mostra quem são os membros, quem esteve presente e quem faz aniversário. Todo dia, no horário marcado, envia as mensagens pelo WhatsApp sozinho.",
     category: "Automação",
     stack: [
       "FastAPI",
@@ -401,9 +401,9 @@ export const projects: Project[] = [
   {
     slug: "hospital-blog",
     name: "Hospital Blog",
-    tagline: "Portal hospitalar com editor de blocos",
+    tagline: "Portal de notícias para hospital, fácil de editar",
     description:
-      "Portal de conteúdo para hospital com carrossel de exibição, editor de blocos arrastáveis, painel administrativo e autenticação em três níveis. Backend em NestJS/Prisma e frontend em Next.js.",
+      "A equipe do hospital monta a página arrastando blocos, sem precisar de programador. Cada pessoa entra com o nível de acesso que precisa.",
     category: "Full-Stack",
     stack: [
       "NestJS 11",
@@ -436,9 +436,9 @@ export const projects: Project[] = [
   {
     slug: "portfolio-lucas",
     name: "Portfólio",
-    tagline: "Este site: projetos, stacks e animações",
+    tagline: "Este site",
     description:
-      "Portfólio pessoal que lista projetos, stacks e experiência, com animações de entrada e cards com efeito 3D que reagem ao cursor, além de páginas de detalhe preparadas para mostrar o site de cada projeto.",
+      "Meus projetos e minha experiência, com uma página para cada trabalho.",
     category: "Frontend",
     stack: [
       "Next.js 16",
@@ -457,7 +457,7 @@ export const projects: Project[] = [
     name: "Perfil GitHub",
     tagline: "README do perfil com biografia e links",
     description:
-      "README do perfil do GitHub com biografia, stacks, destaques e links para LinkedIn, site e repositórios. É a vitrine que apresenta o trabalho antes do portfólio.",
+      "A página de apresentação do meu GitHub, com os projetos e os contatos.",
     category: "Conteúdo",
     stack: ["Markdown", "GitHub"],
     links: [
@@ -469,7 +469,7 @@ export const projects: Project[] = [
     name: "All Agend",
     tagline: "Projeto de agendamento",
     description:
-      "Aplicação de agendamento desenvolvida como projeto de estudo, com foco em fluxos de reserva e interface web.",
+      "Projeto de estudo para reservar horários pela internet.",
     category: "Frontend",
     stack: ["TypeScript", "React", "Next.js"],
     links: [{ label: "GitHub", url: "https://github.com/LucasCastro100/all-agend" }],

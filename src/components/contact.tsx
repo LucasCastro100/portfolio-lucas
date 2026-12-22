@@ -19,7 +19,7 @@ export function Contact() {
           <div className="relative">
             <SectionHeading
               title="Vamos conversar"
-              description="Aberto a oportunidades, freelances e parcerias. Me chama em qualquer um dos canais abaixo."
+              description="Me conta o que você precisa. Pode ser vaga, freela ou parceria."
             />
 
             <div className="flex flex-wrap gap-3">
