@@ -107,9 +107,10 @@ O projeto segue [SemVer](https://semver.org/lang/pt-BR/). As tags iniciais são:
 | Tag | Significado |
 | --- | --- |
 | `v0.0.0` | esqueleto inicial (Create Next App) |
-| `v0.0.1` | conteúdo e experiência revisados (versão atual) |
+| `v0.0.1` | conteúdo e experiência revisados |
 | `v0.1.0` | portfólio funcional (conteúdo, animações, CI) |
 | `v1.0.0` | redesign visual final (tema azul + Docker + releases) |
+| `v2.0.0` | redesign "editor neon": crachá 3D com física, trabalhos em destaque com capas e links, case studies (versão atual) |
 
 Para publicar uma nova versão, crie e empurre a tag:
 
