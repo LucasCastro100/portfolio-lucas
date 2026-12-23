@@ -1,13 +1,15 @@
 import { profile } from "@/data/profile";
+import { getDict, type Lang } from "@/i18n";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   const year = 2026;
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row">
         <p className="text-center text-xs text-muted sm:text-left">
-          © {year} {profile.name} · Feito com Next.js e Tailwind CSS
+          © {year} {profile.name} · {t.footer}
         </p>
         <div className="flex items-center gap-1">
           <FooterLink href={profile.github} label="GitHub">
@@ -16,7 +18,7 @@ export function Footer() {
           <FooterLink href={profile.linkedin} label="LinkedIn">
             <LinkedinIcon className="size-4" />
           </FooterLink>
-          <FooterLink href={`mailto:${profile.email}`} label="E-mail" external={false}>
+          <FooterLink href={`mailto:${profile.email}`} label={t.email} external={false}>
             <MailIcon className="size-4" />
           </FooterLink>
         </div>

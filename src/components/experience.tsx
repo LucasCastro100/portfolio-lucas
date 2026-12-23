@@ -1,17 +1,18 @@
-import { experiences } from "@/data/profile";
+import { getDict, type Lang } from "@/i18n";
 import { Section, SectionHeading } from "./section";
 import { StaggerItem } from "./ui/reveal";
 
-export function Experience() {
+export function Experience({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   return (
-    <Section id="experiencia">
+    <Section id={t.ids.experience}>
       <SectionHeading
-        title="Trajetória"
-        description="Onde trabalho hoje e onde já trabalhei."
+        title={t.experience.title}
+        description={t.experience.description}
       />
 
       <ol className="relative border-l border-line">
-        {experiences.map((exp, index) => (
+        {t.experience.items.map((exp, index) => (
           <li key={`${exp.company}-${exp.period}`} className="ml-6 pb-10 last:pb-0">
             <span
               className={`absolute -left-[7px] mt-1.5 size-3 rounded-full border-2 border-background ${
@@ -22,7 +23,7 @@ export function Experience() {
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h3 className="text-base font-semibold text-foreground">
                   {exp.role}{" "}
-                  <span className="text-neon">em {exp.company}</span>
+                  <span className="text-neon">{t.experience.at} {exp.company}</span>
                 </h3>
                 <span className="font-mono text-xs text-muted/70">{exp.period}</span>
               </div>

@@ -1,15 +1,17 @@
 import { techGroups } from "@/data/tech";
+import { getDict, type Lang } from "@/i18n";
 import { Section, SectionHeading } from "./section";
 import { TechMarquee } from "./tech-marquee";
 import { TechLogo } from "./ui/tech-logo";
 import { Reveal } from "./ui/reveal";
 
-export function Skills() {
+export function Skills({ lang }: { lang: Lang }) {
+  const t = getDict(lang).skills;
   return (
     <Section id="stacks">
       <SectionHeading
-        title="Ferramentas do dia a dia"
-        description="O que uso para criar, publicar e automatizar."
+        title={t.title}
+        description={t.description}
       />
 
       <Reveal className="mb-10">
@@ -18,15 +20,15 @@ export function Skills() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {techGroups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 0.05}>
+          <Reveal key={group.id} delay={index * 0.05}>
             <div className="card h-full p-6 transition-colors hover:border-accent/40">
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-sm font-semibold text-foreground">{group.title}</h3>
+                <h3 className="text-sm font-semibold text-foreground">{t.groups[group.id].title}</h3>
                 <span className="font-mono text-[11px] text-muted/60">
-                  {group.techs.length} ferramentas
+                  {group.techs.length} {t.count}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-muted">{group.description}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{t.groups[group.id].description}</p>
 
               <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-3">
                 {group.techs.map((tech) => (

@@ -2,6 +2,10 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { getCover, type CoverVariant, type Project } from "@/data/projects";
+import type { Dict } from "@/i18n";
+import { fill } from "@/lib/fill";
+
+type CoverText = Dict["cover"];
 
 /**
  * Capa de projeto gerada em código: uma janela de app estilizada, desenhada
@@ -9,10 +13,12 @@ import { getCover, type CoverVariant, type Project } from "@/data/projects";
  */
 export function ProjectCover({
   project,
+  t,
   className,
   priority,
 }: {
   project: Project;
+  t: CoverText;
   className?: string;
   priority?: boolean;
 }) {
@@ -33,7 +39,7 @@ export function ProjectCover({
       {project.image ? (
         <Image
           src={project.image}
-          alt={`Tela do projeto ${project.name}`}
+          alt={fill(t.screen, { name: project.name })}
           fill
           priority={priority}
           sizes="(min-width: 1024px) 640px, 100vw"
@@ -56,7 +62,7 @@ export function ProjectCover({
               <span className="ml-3 h-3 w-1/3 rounded-full bg-foreground/8" />
             </div>
             <div className="absolute inset-x-0 top-7 bottom-0 p-[5%]">
-              <Variant variant={cover.variant} project={project} />
+              <Variant variant={cover.variant} project={project} t={t} />
             </div>
           </div>
         </div>
@@ -65,7 +71,7 @@ export function ProjectCover({
   );
 }
 
-function Variant({ variant, project }: { variant: CoverVariant; project: Project }) {
+function Variant({ variant, project, t }: { variant: CoverVariant; project: Project; t: CoverText }) {
   switch (variant) {
     case "modules":
       return <Modules project={project} />;
@@ -74,17 +80,17 @@ function Variant({ variant, project }: { variant: CoverVariant; project: Project
     case "calendar":
       return <Calendar project={project} />;
     case "marketplace":
-      return <Marketplace />;
+      return <Marketplace items={t.market} />;
     case "roster":
-      return <Roster />;
+      return <Roster t={t.roster} />;
     case "analytics":
-      return <Analytics />;
+      return <Analytics chat={t.chat} />;
     case "members":
-      return <Members />;
+      return <Members t={t.members} />;
     case "blog":
-      return <Blog />;
+      return <Blog t={t.blog} />;
     case "courses":
-      return <Courses />;
+      return <Courses t={t.courses} />;
     default:
       return <Browser project={project} />;
   }
@@ -198,15 +204,7 @@ function Browser({ project }: { project: Project }) {
 
 const tiny = "text-[clamp(7px,0.85vw,11px)] leading-tight";
 
-function Marketplace() {
-  const items = [
-    { name: "Sony A7 III", tag: "Permuta" },
-    { name: "Lente 24-70", tag: "Venda" },
-    { name: "Gimbal RS3", tag: "Créditos" },
-    { name: "Drone Mini 4", tag: "Permuta" },
-    { name: "Kit de luz", tag: "Venda" },
-    { name: "Edição de vídeo", tag: "Serviço" },
-  ];
+function Marketplace({ items }: { items: CoverText["market"] }) {
   return (
     <div className="flex h-full flex-col gap-[4%]">
       <div className="flex items-center gap-2">
@@ -233,30 +231,30 @@ function Marketplace() {
   );
 }
 
-function Roster() {
+function Roster({ t }: { t: CoverText["roster"] }) {
   const students = ["Ana Beatriz", "Caio Mendes", "Davi Rocha", "Elisa Prado", "Gabriel Luz", "Helena Dias"];
   return (
     <div className="flex h-full flex-col gap-[4%]">
       <div className="flex items-center gap-2">
-        {["5º A", "5º B", "6º A"].map((t, i) => (
+        {t.classes.map((name, i) => (
           <span
-            key={t}
+            key={name}
             className={cn(
               tiny,
               "rounded-md border px-2 py-0.5",
               i === 0 ? "border-[var(--c)] text-[var(--c)]" : "border-foreground/10 text-foreground/50",
             )}
           >
-            {t}
+            {name}
           </span>
         ))}
-        <span className={cn(tiny, "ml-auto rounded-md bg-[var(--c)] px-2 py-0.5 text-background")}>Importar .xlsx</span>
+        <span className={cn(tiny, "ml-auto rounded-md bg-[var(--c)] px-2 py-0.5 text-background")}>{t.import}</span>
       </div>
       <div className="flex-1 overflow-hidden rounded-lg border border-foreground/10">
         <div className={cn(tiny, "grid grid-cols-[1.6fr_1fr_1fr] border-b border-foreground/10 px-3 py-1.5 text-foreground/40")}>
-          <span>Aluno</span>
-          <span>Horário</span>
-          <span>Acesso</span>
+          <span>{t.student}</span>
+          <span>{t.time}</span>
+          <span>{t.access}</span>
         </div>
         {students.map((name, i) => (
           <div
@@ -267,8 +265,8 @@ function Roster() {
               <span className="size-3 rounded-full bg-[var(--c-soft)]" />
               {name}
             </span>
-            <span className="text-foreground/45">{i % 2 ? "Ter 14h" : "Seg 08h"}</span>
-            <span className={i < 4 ? "text-[var(--c)]" : "text-foreground/35"}>{i < 4 ? "Card PDF ✓" : "Pendente"}</span>
+            <span className="text-foreground/45">{t.times[i % 2]}</span>
+            <span className={i < 4 ? "text-[var(--c)]" : "text-foreground/35"}>{i < 4 ? t.card : t.pending}</span>
           </div>
         ))}
       </div>
@@ -276,7 +274,7 @@ function Roster() {
   );
 }
 
-function Analytics() {
+function Analytics({ chat }: { chat: CoverText["chat"] }) {
   const a = "0,70 15,62 30,66 45,48 60,52 75,34 90,38 105,22 120,26";
   const b = "0,80 15,76 30,70 45,72 60,60 75,64 90,52 105,50 120,40";
   return (
@@ -299,20 +297,20 @@ function Analytics() {
       <div className="flex flex-col gap-[6%] rounded-lg border border-foreground/10 p-[6%]">
         <span className={cn(tiny, "text-foreground/50")}>WhatsApp</span>
         <span className={cn(tiny, "self-start rounded-lg rounded-tl-none bg-foreground/10 px-2 py-1 text-foreground/60")}>
-          Relatório de março?
+          {chat[0]}
         </span>
         <span className={cn(tiny, "self-end rounded-lg rounded-tr-none bg-[var(--c-soft)] px-2 py-1 text-[var(--c)]")}>
-          Enviado ✓✓
+          {chat[1]}
         </span>
         <span className={cn(tiny, "self-start rounded-lg rounded-tl-none bg-foreground/10 px-2 py-1 text-foreground/60")}>
-          Perfeito, obrigado!
+          {chat[2]}
         </span>
       </div>
     </div>
   );
 }
 
-function Members() {
+function Members({ t }: { t: CoverText["members"] }) {
   const people = [
     { name: "Marcos S.", here: true },
     { name: "Juliana R.", here: true },
@@ -323,7 +321,7 @@ function Members() {
   return (
     <div className="grid h-full grid-cols-[1.5fr_1fr] gap-[4%]">
       <div className="flex flex-col rounded-lg border border-foreground/10 p-[4%]">
-        <span className={cn(tiny, "mb-2 text-foreground/50")}>Presença de domingo</span>
+        <span className={cn(tiny, "mb-2 text-foreground/50")}>{t.attendance}</span>
         {people.map((p) => (
           <div key={p.name} className={cn(tiny, "flex items-center justify-between border-b border-foreground/5 py-[3%]")}>
             <span className="flex items-center gap-1.5 text-foreground/70">
@@ -343,26 +341,26 @@ function Members() {
       </div>
       <div className="flex flex-col gap-[5%]">
         <div className="flex-1 rounded-lg border border-foreground/10 p-[6%]">
-          <span className={cn(tiny, "text-foreground/50")}>Aniversariantes</span>
-          <p className={cn(tiny, "mt-1.5 text-foreground/70")}>🎂 Juliana, 14/03</p>
-          <p className={cn(tiny, "mt-1 text-foreground/70")}>🎂 Rafael, 21/03</p>
+          <span className={cn(tiny, "text-foreground/50")}>{t.birthdays}</span>
+          <p className={cn(tiny, "mt-1.5 text-foreground/70")}>🎂 {t.people[0]}</p>
+          <p className={cn(tiny, "mt-1 text-foreground/70")}>🎂 {t.people[1]}</p>
         </div>
         <div className="flex-1 rounded-lg border border-[var(--c)] bg-[var(--c-soft)] p-[6%]">
-          <span className={cn(tiny, "text-[var(--c)]")}>Mensagem diária</span>
-          <p className={cn(tiny, "mt-1.5 text-foreground/60")}>Agendada para 07:00</p>
+          <span className={cn(tiny, "text-[var(--c)]")}>{t.message}</span>
+          <p className={cn(tiny, "mt-1.5 text-foreground/60")}>{t.scheduled}</p>
         </div>
       </div>
     </div>
   );
 }
 
-function Blog() {
+function Blog({ t }: { t: CoverText["blog"] }) {
   return (
     <div className="flex h-full flex-col gap-[4%]">
       <div className="relative flex-[1.2] overflow-hidden rounded-lg bg-[var(--c-soft)] p-[4%]">
-        <span className={cn(tiny, "text-[var(--c)]")}>Saúde em foco</span>
+        <span className={cn(tiny, "text-[var(--c)]")}>{t.section}</span>
         <p className="font-display mt-1 max-w-[70%] text-[clamp(10px,1.6vw,18px)] leading-tight text-foreground/85">
-          Campanha de vacinação começa nesta semana
+          {t.headline}
         </p>
         <span className="absolute right-[4%] bottom-[8%] flex gap-1">
           <span className="h-1 w-4 rounded-full bg-[var(--c)]" />
@@ -371,7 +369,7 @@ function Blog() {
         </span>
       </div>
       <div className="grid flex-1 grid-cols-3 gap-[3%]">
-        {["Pediatria", "Exames", "Notícias"].map((label) => (
+        {t.areas.map((label) => (
           <div key={label} className="flex flex-col justify-end rounded-lg border border-foreground/10 p-[6%]">
             <span className={cn(tiny, "text-[var(--c)]")}>{label}</span>
             <span className={cn(bar, "mt-1 block h-1.5 w-4/5")} />
@@ -382,12 +380,12 @@ function Blog() {
   );
 }
 
-function Courses() {
+function Courses({ t }: { t: CoverText["courses"] }) {
   const modules = [
-    { name: "Fundamentos de PNL", progress: 100 },
-    { name: "Rapport e linguagem", progress: 72 },
-    { name: "Sistemas representacionais", progress: 40 },
-    { name: "Ancoragem", progress: 0 },
+    { name: t.names[0], progress: 100 },
+    { name: t.names[1], progress: 72 },
+    { name: t.names[2], progress: 40 },
+    { name: t.names[3], progress: 0 },
   ];
   return (
     <div className="grid h-full grid-cols-[1.5fr_1fr] gap-[4%]">
@@ -400,10 +398,10 @@ function Courses() {
             <span className="block h-full w-2/5 rounded-full bg-[var(--c)]" />
           </span>
         </div>
-        <p className={cn(tiny, "text-foreground/70")}>Aula 3: Rapport na prática</p>
+        <p className={cn(tiny, "text-foreground/70")}>{t.lesson}</p>
       </div>
       <div className="flex flex-col gap-[5%] rounded-lg border border-foreground/10 p-[6%]">
-        <span className={cn(tiny, "text-foreground/50")}>Módulos</span>
+        <span className={cn(tiny, "text-foreground/50")}>{t.modules}</span>
         {modules.map((m) => (
           <div key={m.name}>
             <p className={cn(tiny, "truncate text-foreground/70")}>{m.name}</p>
@@ -413,7 +411,7 @@ function Courses() {
           </div>
         ))}
         <span className={cn(tiny, "mt-auto rounded-md border border-[var(--c)] px-2 py-1 text-center text-[var(--c)]")}>
-          Certificado PDF
+          {t.certificate}
         </span>
       </div>
     </div>

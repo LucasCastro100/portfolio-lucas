@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { getDict, type Lang } from "@/i18n";
 import { Section, SectionHeading } from "./section";
 import { Reveal, StaggerItem } from "./ui/reveal";
 import {
@@ -10,16 +11,17 @@ import {
   WhatsappIcon,
 } from "./icons";
 
-export function Contact() {
+export function Contact({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   return (
-    <Section id="contato">
+    <Section id={t.ids.contact}>
       <Reveal>
         <div className="card relative overflow-hidden p-8 sm:p-12">
           <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-accent/20 blur-3xl" />
           <div className="relative">
             <SectionHeading
-              title="Vamos conversar"
-              description="Me chame no WhatsApp ou mande um e-mail contando o que você precisa."
+              title={t.contact.title}
+              description={t.contact.description}
             />
 
             <div className="flex flex-wrap gap-3">
@@ -28,7 +30,7 @@ export function Contact() {
                 className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:-translate-y-0.5"
               >
                 <MailIcon className="size-4" />
-                Enviar e-mail
+                {t.contact.sendEmail}
                 <ArrowIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
@@ -38,7 +40,7 @@ export function Contact() {
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold transition-colors hover:border-neon-3/60 hover:bg-neon-3/10"
               >
                 <WhatsappIcon className="size-4 text-neon-3" />
-                Chamar no WhatsApp
+                {t.contact.whatsapp}
               </a>
               <a
                 href={profile.resume}
@@ -47,7 +49,7 @@ export function Contact() {
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent/60 hover:bg-accent-soft"
               >
                 <DownloadIcon className="size-4" />
-                Baixar currículo
+                {t.resume}
               </a>
             </div>
 
@@ -71,7 +73,7 @@ export function Contact() {
               <StaggerItem index={2}>
                 <ContactCard
                   icon={<MailIcon className="size-4" />}
-                  label="E-mail"
+                  label={t.email}
                   value={profile.email}
                   href={`mailto:${profile.email}`}
                 />

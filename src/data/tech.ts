@@ -57,15 +57,14 @@ import {
 import type { SimpleIcon } from "simple-icons";
 
 export type TechGroup = {
-  title: string;
-  description: string;
+  /** Título e descrição ficam em src/i18n (skills.groups). */
+  id: "frontend" | "backend" | "database" | "automation" | "infra" | "tools";
   techs: SimpleIcon[];
 };
 
 export const techGroups: TechGroup[] = [
   {
-    title: "Frontend",
-    description: "Para criar as telas.",
+    id: "frontend",
     techs: [
       siNextdotjs,
       siReact,
@@ -84,8 +83,7 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    title: "Backend",
-    description: "Para o que roda no servidor.",
+    id: "backend",
     techs: [
       siNodedotjs,
       siNestjs,
@@ -100,18 +98,15 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    title: "Banco de dados",
-    description: "Para guardar e consultar as informações.",
+    id: "database",
     techs: [siPostgresql, siMysql, siMongodb, siSqlite, siRedis],
   },
   {
-    title: "Automação e dados",
-    description: "Para criar robôs, ligar sistemas e analisar dados.",
+    id: "automation",
     techs: [siPython, siSelenium, siPandas, siNumpy, siStreamlit, siN8n],
   },
   {
-    title: "Servidores e publicação",
-    description: "Para colocar o sistema no ar.",
+    id: "infra",
     techs: [
       siDocker,
       siGit,
@@ -126,8 +121,7 @@ export const techGroups: TechGroup[] = [
     ],
   },
   {
-    title: "Ferramentas",
-    description: "Para programar, montar sites e prototipar.",
+    id: "tools",
     techs: [
       siWordpress,
       siComposer,

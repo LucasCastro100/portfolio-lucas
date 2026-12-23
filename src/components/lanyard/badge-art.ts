@@ -3,6 +3,9 @@
  * textura no WebGL. Usa as mesmas fontes e cores do site.
  */
 import { profile } from "@/data/profile";
+import type { Dict } from "@/i18n";
+
+export type BadgeText = { role: string; location: string; t: Dict["badge"] };
 
 export const BADGE_W = 800;
 export const BADGE_H = 1125;
@@ -112,11 +115,11 @@ function text(
   ctx.fillText(value, x, y);
 }
 
-export function drawFront(ctx: CanvasRenderingContext2D, a: Assets) {
+export function drawFront(ctx: CanvasRenderingContext2D, a: Assets, { role, t }: BadgeText) {
   base(ctx, true);
   const pad = 72;
 
-  text(ctx, "Credencial", pad, 150, `500 26px ${a.mono}`, "#0e7490");
+  text(ctx, t.credential, pad, 150, `500 26px ${a.mono}`, "#0e7490");
   text(ctx, "dev full stack", BADGE_W - pad - ctx.measureText("dev full stack").width, 150, `500 26px ${a.mono}`, "#475569");
 
   // Foto
@@ -140,10 +143,10 @@ export function drawFront(ctx: CanvasRenderingContext2D, a: Assets) {
   const nameY = top + size * 0.92 + 100;
   text(ctx, "Lucas", pad, nameY, `800 84px ${a.display}`, C.mask, "expanded");
   text(ctx, "Oliveira", pad, nameY + 84, `800 84px ${a.display}`, C.mask, "expanded");
-  text(ctx, profile.role, pad, nameY + 140, `600 32px ${a.display}`, "#0e7490");
+  text(ctx, role, pad, nameY + 140, `600 32px ${a.display}`, "#0e7490");
 }
 
-export function drawBack(ctx: CanvasRenderingContext2D, a: Assets) {
+export function drawBack(ctx: CanvasRenderingContext2D, a: Assets, { t: words }: BadgeText) {
   base(ctx);
   const pad = 64;
   const font = `400 27px ${a.mono}`;
@@ -153,13 +156,13 @@ export function drawBack(ctx: CanvasRenderingContext2D, a: Assets) {
     [["// lucas.config.ts", d]],
     [],
     [["export const ", k], ["lucas", f], [" = {", t]],
-    [["  areas", t], [": [", d], ['"full stack"', str], [", ", d], ['"dados"', str], [", ", d], ['"IA"', str], ["],", d]],
+    [[`  ${words.code.areas}`, t], [": [", d], ['"full stack"', str], [", ", d], [`"${words.code.data}"`, str], [", ", d], [`"${words.code.ai}"`, str], ["],", d]],
     [["  front", t], [": [", d], ['"Next.js"', str], [", ", d], ['"React"', str], ["],", d]],
     [["  back", t], [": [", d], ['"Laravel"', str], [", ", d], ['"Node"', str], ["],", d]],
     [["  infra", t], [": [", d], ['"Docker"', str], [", ", d], ['"n8n"', str], ["],", d]],
     [["  github", t], [": ", d], [`"${profile.githubUser}"`, str], [",", d]],
-    [["  local", t], [": ", d], ['"Uberaba, MG"', str], [",", d]],
-    [["  disponivel", t], [": ", d], ["true", k], [",", d]],
+    [[`  ${words.code.place}`, t], [": ", d], ['"Uberaba, MG"', str], [",", d]],
+    [[`  ${words.code.available}`, t], [": ", d], ["true", k], [",", d]],
     [["};", t]],
   ];
   lines.forEach((line, i) => {
@@ -186,7 +189,7 @@ export function drawBack(ctx: CanvasRenderingContext2D, a: Assets) {
   ctx.shadowBlur = 18;
   ctx.fill();
   ctx.shadowBlur = 0;
-  text(ctx, "Disponível para projetos", pad + 86, 823, `600 32px ${a.display}`, C.silk);
+  text(ctx, words.available, pad + 86, 823, `600 32px ${a.display}`, C.silk);
   text(ctx, profile.phone, pad, 940, `400 26px ${a.mono}`, C.dim);
 }
 

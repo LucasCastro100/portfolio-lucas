@@ -1,14 +1,15 @@
-import { education, profile } from "@/data/profile";
+import { getDict, type Lang } from "@/i18n";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./ui/reveal";
 
-export function About() {
-  const bio = profile.githubBio;
+export function About({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
+  const bio = t.about;
   return (
-    <Section id="sobre">
+    <Section id={t.ids.about}>
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <SectionHeading title="Sobre mim" />
+          <SectionHeading title={bio.title} />
           <Reveal>
             <div className="max-w-prose space-y-4 text-base leading-relaxed text-muted sm:text-lg">
               {bio.paragraphs.map((paragraph) => (
@@ -35,14 +36,14 @@ export function About() {
                 </div>
               ))}
               <div>
-                <dt className="text-neon">Formação</dt>
+                <dt className="text-neon">{bio.education}</dt>
                 <dd className="mt-1 text-foreground/80">
-                  {education.course}, {education.school}
+                  {bio.educationValue}
                 </dd>
               </div>
               <div>
-                <dt className="text-neon">Base</dt>
-                <dd className="mt-1 text-foreground/80">{profile.location}</dd>
+                <dt className="text-neon">{bio.base}</dt>
+                <dd className="mt-1 text-foreground/80">{t.location}</dd>
               </div>
             </dl>
           </div>

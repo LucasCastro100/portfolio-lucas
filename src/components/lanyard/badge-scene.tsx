@@ -13,7 +13,15 @@ import {
   type RapierRigidBody,
 } from "@react-three/rapier";
 import { MeshLineGeometry, MeshLineMaterial } from "meshline";
-import { BADGE_H, BADGE_W, drawBack, drawFront, drawStrap, loadBadgeAssets } from "./badge-art";
+import {
+  BADGE_H,
+  BADGE_W,
+  drawBack,
+  drawFront,
+  drawStrap,
+  loadBadgeAssets,
+  type BadgeText,
+} from "./badge-art";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -44,19 +52,20 @@ function canvasTexture(w: number, h: number, draw: (ctx: CanvasRenderingContext2
   return texture;
 }
 
-function useBadgeTextures(onReady?: () => void) {
+function useBadgeTextures({ role, location, t }: BadgeText, onReady?: () => void) {
   const [textures, setTextures] = useState<Textures | null>(null);
 
   useEffect(() => {
     let alive = true;
     let made: Textures | null = null;
+    const text = { role, location, t };
     loadBadgeAssets().then((assets) => {
       if (!alive) return;
       const strap = canvasTexture(1024, 96, (ctx) => drawStrap(ctx, assets, 1024, 96));
       strap.wrapS = strap.wrapT = THREE.RepeatWrapping;
       made = {
-        front: canvasTexture(BADGE_W, BADGE_H, (ctx) => drawFront(ctx, assets)),
-        back: canvasTexture(BADGE_W, BADGE_H, (ctx) => drawBack(ctx, assets)),
+        front: canvasTexture(BADGE_W, BADGE_H, (ctx) => drawFront(ctx, assets, text)),
+        back: canvasTexture(BADGE_W, BADGE_H, (ctx) => drawBack(ctx, assets, text)),
         strap,
       };
       setTextures(made);
@@ -66,7 +75,7 @@ function useBadgeTextures(onReady?: () => void) {
       alive = false;
       if (made) Object.values(made).forEach((t) => t.dispose());
     };
-  }, [onReady]);
+  }, [role, location, t, onReady]);
 
   return textures;
 }
@@ -278,8 +287,10 @@ function Band({ textures, flipped }: { textures: Textures; flipped: boolean }) {
   );
 }
 
-function Scene({ flipped, onReady }: { flipped: boolean; onReady?: () => void }) {
-  const textures = useBadgeTextures(onReady);
+type SceneProps = { flipped: boolean; text: BadgeText; onReady?: () => void };
+
+function Scene({ flipped, text, onReady }: SceneProps) {
+  const textures = useBadgeTextures(text, onReady);
   return (
     <>
       <ambientLight intensity={1.1} />
@@ -297,13 +308,7 @@ function Scene({ flipped, onReady }: { flipped: boolean; onReady?: () => void })
   );
 }
 
-export default function BadgeScene({
-  flipped,
-  onReady,
-}: {
-  flipped: boolean;
-  onReady?: () => void;
-}) {
+export default function BadgeScene({ flipped, text, onReady }: SceneProps) {
   return (
     <Canvas
       flat
@@ -312,7 +317,7 @@ export default function BadgeScene({
       gl={{ alpha: true, antialias: true }}
       style={{ touchAction: "pan-y" }}
     >
-      <Scene flipped={flipped} onReady={onReady} />
+      <Scene flipped={flipped} text={text} onReady={onReady} />
     </Canvas>
   );
 }

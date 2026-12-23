@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { getDict, type Lang } from "@/i18n";
+import { alternates, locales, pathTo } from "@/i18n/config";
+import { getProjects } from "@/i18n/projects";
+import { fill } from "@/lib/fill";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   ArrowIcon,
   ExternalIcon,
@@ -13,39 +18,41 @@ import { Reveal } from "@/components/ui/reveal";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitTitle } from "@/components/ui/split-title";
 
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
-
-export const instant = false;
-
-export function generateStaticParams() {
+export function projectParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+export function projectMetadata(lang: Lang, slug: string): Metadata {
+  const project = getProjects(lang).find((item) => item.slug === slug);
 
-  if (!project) return { title: "Projeto não encontrado" };
+  if (!project) return { title: getDict(lang).project.notFound };
 
   return {
     title: project.name,
     description: project.tagline,
+    alternates: alternates(lang, slug),
     openGraph: {
       title: `${project.name} · Lucas Oliveira`,
       description: project.tagline,
+      locale: locales[lang].og,
     },
   };
 }
 
-export default async function ProjectPage({ params }: PageProps) {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+/** Conferido na página, antes de começar a desenhar, para responder 404 de verdade. */
+export function requireProject(slug: string) {
+  if (!projects.some((project) => project.slug === slug)) notFound();
+  return slug;
+}
+
+export function ProjectView({ lang, slug }: { lang: Lang; slug: string }) {
+  const t = getDict(lang);
+  const all = getProjects(lang);
+  const project = all.find((item) => item.slug === slug);
 
   if (!project) notFound();
 
-  const listed = projects.filter((item) => !item.study);
+  const listed = all.filter((item) => !item.study);
   const position = listed.findIndex((item) => item.slug === project.slug);
   const next = position >= 0 ? listed[(position + 1) % listed.length] : listed[0];
 
@@ -56,25 +63,28 @@ export default async function ProjectPage({ params }: PageProps) {
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-5xl px-5 pt-10 pb-24 sm:pt-14">
-        <Link
-          href="/#projetos"
-          className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
-        >
-          <ArrowIcon className="size-4 rotate-180" />
-          Voltar aos projetos
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href={`${pathTo(lang)}#${t.ids.projects}`}
+            className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+          >
+            <ArrowIcon className="size-4 rotate-180" />
+            {t.project.back}
+          </Link>
+          <LanguageSwitcher lang={lang} slug={project.slug} />
+        </div>
 
         <Reveal>
           <header className="mt-10 border-b border-line pb-8">
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
               <span>
-                {project.category}
+                {t.projects.categories[project.category]}
                 {project.period ? `, ${project.period}` : null}
               </span>
               {project.private ? (
                 <span className="inline-flex items-center gap-1.5">
                   <LockIcon className="size-3.5" />
-                  Código privado
+                  {t.projects.privateCode}
                 </span>
               ) : null}
             </div>
@@ -90,7 +100,7 @@ export default async function ProjectPage({ params }: PageProps) {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section aria-label="Prévia do site" className="mt-10">
+          <section aria-label={t.project.preview} className="mt-10">
             {project.site && !project.noEmbed ? (
               <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-black/40">
                 <div className="flex items-center gap-3 border-b border-line bg-background/70 px-4 py-3">
@@ -108,25 +118,25 @@ export default async function ProjectPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-accent hover:text-foreground"
                   >
-                    Abrir site
+                    {t.projects.openSite}
                     <ExternalIcon className="size-3.5" />
                   </a>
                 </div>
                 <iframe
                   src={project.site}
-                  title={`Prévia de ${project.name}`}
+                  title={fill(t.project.previewOf, { name: project.name })}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                   className="h-[320px] w-full bg-white sm:h-[520px]"
                 />
                 <p className="border-t border-line px-4 py-2 text-xs text-muted/70">
-                  Se a prévia não carregar, use “Abrir site” para ver a versão completa.
+                  {t.project.previewHelp}
                 </p>
               </div>
             ) : (
               <div className="relative">
-                <ProjectCover project={project} priority className="shadow-2xl shadow-black/50" />
+                <ProjectCover project={project} t={t.cover} priority className="shadow-2xl shadow-black/50" />
                 {project.site ? (
                   <a
                     href={project.site}
@@ -135,7 +145,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-neon px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-foreground"
                   >
                     <ExternalIcon className="size-4" />
-                    Abrir site
+                    {t.projects.openSite}
                   </a>
                 ) : null}
               </div>
@@ -147,7 +157,7 @@ export default async function ProjectPage({ params }: PageProps) {
           <Reveal>
             <section>
               <h2 className="font-display text-2xl">
-                Visão geral
+                {t.project.overview}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
                 {project.description}
@@ -156,7 +166,7 @@ export default async function ProjectPage({ params }: PageProps) {
               {project.systems?.length ? (
                 <>
                   <h3 className="mt-10 text-sm font-semibold text-neon">
-                    O que ele faz
+                    {t.project.does}
                   </h3>
                   <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                     {project.systems.map((system) => (
@@ -178,7 +188,7 @@ export default async function ProjectPage({ params }: PageProps) {
             <aside className="space-y-8">
               <div>
                 <h2 className="text-sm font-semibold text-neon">
-                  Stack
+                  {t.project.stack}
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
@@ -191,7 +201,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
               <div>
                 <h2 className="text-sm font-semibold text-neon">
-                  Links
+                  {t.project.links}
                 </h2>
                 <div className="mt-4 flex flex-wrap gap-4">
                   {project.site ? (
@@ -202,7 +212,7 @@ export default async function ProjectPage({ params }: PageProps) {
                       className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-foreground"
                     >
                       <ExternalIcon className="size-4" />
-                      Site
+                      {t.project.site}
                     </a>
                   ) : null}
                   {project.links?.map((link) => (
@@ -224,7 +234,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   {!project.site && !project.links?.length ? (
                     <p className="flex items-center gap-2 text-sm text-muted">
                       <SparkIcon className="size-4 text-accent" />
-                      Repositório privado
+                      {t.project.privateRepo}
                     </p>
                   ) : null}
                 </div>
@@ -235,10 +245,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {next && next.slug !== project.slug ? (
           <Link
-            href={`/projetos/${next.slug}`}
+            href={pathTo(lang, next.slug)}
             className="group mt-24 block border-t border-line pt-10"
           >
-            <span className="text-sm text-muted">Próximo projeto</span>
+            <span className="text-sm text-muted">{t.project.next}</span>
             <span className="font-display mt-2 flex items-center gap-4 text-[clamp(2rem,5vw,3.5rem)] leading-none transition-colors group-hover:text-neon">
               {next.name}
               <ArrowIcon className="size-8 transition-transform duration-300 group-hover:translate-x-2" />

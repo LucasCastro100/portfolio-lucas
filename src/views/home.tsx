@@ -1,3 +1,4 @@
+import type { Lang } from "@/i18n";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
@@ -8,20 +9,20 @@ import { Experience } from "@/components/experience";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
-export default function Home() {
+export function Home({ lang }: { lang: Lang }) {
   return (
     <>
-      <Header />
+      <Header lang={lang} />
       <main className="flex-1">
-        <Hero />
-        <Projects />
-        <About />
-        <Services />
-        <Experience />
-        <Skills />
-        <Contact />
+        <Hero lang={lang} />
+        <Projects lang={lang} />
+        <About lang={lang} />
+        <Services lang={lang} />
+        <Experience lang={lang} />
+        <Skills lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

@@ -1,15 +1,13 @@
 import { profile } from "@/data/profile";
+import { getDict, type Lang } from "@/i18n";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
+import { LanguageSwitcher } from "./language-switcher";
 
-const links = [
-  { href: "#projetos", label: "Projetos" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#experiencia", label: "Experiência" },
-  { href: "#contato", label: "Contato" },
-];
+const sections = ["projects", "about", "services", "experience", "contact"] as const;
 
-export function Header() {
+export function Header({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
+  const links = sections.map((key) => ({ href: `#${t.ids[key]}`, label: t.nav[key] }));
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -38,12 +36,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1">
+          <LanguageSwitcher lang={lang} className="sm:mr-2" />
           <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
+            className="hidden size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:grid"
           >
             <GithubIcon className="size-[18px]" />
           </a>
@@ -52,13 +51,13 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
+            className="hidden size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:grid"
           >
             <LinkedinIcon className="size-[18px]" />
           </a>
           <a
             href={`mailto:${profile.email}`}
-            aria-label="E-mail"
+            aria-label={t.email}
             className="hidden size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:grid"
           >
             <MailIcon className="size-[18px]" />

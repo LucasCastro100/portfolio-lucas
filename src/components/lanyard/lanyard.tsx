@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Component, useCallback, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { BadgeText } from "./badge-art";
 import { BadgeFallback } from "./badge-fallback";
 
 const BadgeScene = dynamic(() => import("./badge-scene"), { ssr: false });
@@ -41,7 +42,8 @@ class SceneBoundary extends Component<{ onError: () => void; children: ReactNode
  * Crachá pendurado num cordão. No desktop é uma cena 3D com física (arraste,
  * balance, gire); no celular/movimento reduzido/sem WebGL vira a versão HTML.
  */
-export function Lanyard({ className }: { className?: string }) {
+export function Lanyard({ className, ...text }: BadgeText & { className?: string }) {
+  const { t } = text;
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -64,7 +66,7 @@ export function Lanyard({ className }: { className?: string }) {
       {mode === "3d" ? (
         <div className={cn("absolute inset-y-0 -left-16 -right-10 transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}>
           <SceneBoundary onError={onError}>
-            <BadgeScene flipped={flipped} onReady={onReady} />
+            <BadgeScene flipped={flipped} onReady={onReady} text={text} />
           </SceneBoundary>
         </div>
       ) : null}
@@ -76,7 +78,7 @@ export function Lanyard({ className }: { className?: string }) {
             mode === "static" ? "opacity-100" : "opacity-0",
           )}
         >
-          <BadgeFallback flipped={flipped} swing={!reduced} />
+          <BadgeFallback flipped={flipped} swing={!reduced} {...text} />
         </div>
       ) : null}
 
@@ -84,7 +86,7 @@ export function Lanyard({ className }: { className?: string }) {
         <button
           type="button"
           onClick={() => setFlipped((v) => !v)}
-          aria-label={flipped ? "Mostrar a frente do crachá" : "Girar o crachá e ver o verso"}
+          aria-label={flipped ? t.showFront : t.showBack}
           aria-pressed={flipped}
           className="group grid size-11 place-items-center rounded-full border border-neon/50 bg-background/80 text-neon backdrop-blur transition-colors hover:bg-neon hover:text-background"
         >
@@ -96,7 +98,7 @@ export function Lanyard({ className }: { className?: string }) {
           />
         </button>
         {mode === "3d" ? (
-          <span className="hidden text-xs text-muted lg:inline">Arraste o crachá</span>
+          <span className="hidden text-xs text-muted lg:inline">{t.drag}</span>
         ) : null}
       </div>
     </div>

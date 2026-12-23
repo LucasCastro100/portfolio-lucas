@@ -29,7 +29,7 @@ export function SectionHeading({
         as="h2"
         inView
         text={title}
-        className="font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.95]"
+        className="font-display text-[clamp(min(2.4rem,10vw),6vw,4.25rem)] leading-[0.95]"
       />
       {description ? (
         <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">

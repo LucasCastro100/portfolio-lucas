@@ -1,60 +1,22 @@
-import type { ComponentType } from "react";
+import { getDict, type Lang } from "@/i18n";
 import { BotIcon, LayoutIcon, ServerIcon } from "./icons";
 import { Section, SectionHeading } from "./section";
 import { Reveal } from "./ui/reveal";
 
-type Service = {
-  icon: ComponentType<{ className?: string }>;
-  title: string;
-  description: string;
-  items: string[];
-};
+const icons = [LayoutIcon, ServerIcon, BotIcon];
 
-const services: Service[] = [
-  {
-    icon: LayoutIcon,
-    title: "Sites e sistemas",
-    description:
-      "Site de empresa, sistema de gestão, plataforma de cursos e área do cliente.",
-    items: [
-      "Login, permissões e pagamento online",
-      "Painéis e relatórios em PDF",
-      "Feitos com Next.js, Node.js e Laravel",
-    ],
-  },
-  {
-    icon: ServerIcon,
-    title: "Publicação e servidores",
-    description: "Coloco o sistema na internet e cuido do servidor.",
-    items: [
-      "Servidores Linux com Docker",
-      "Testes e publicação automáticos a cada mudança",
-      "Feito com Nginx, Traefik e GitHub Actions",
-    ],
-  },
-  {
-    icon: BotIcon,
-    title: "Automações",
-    description: "Programo o computador para fazer as tarefas repetitivas.",
-    items: [
-      "Cadastros feitos a partir de uma planilha",
-      "Relatórios e mensagens no WhatsApp",
-      "Feitas com Python, Playwright e n8n",
-    ],
-  },
-];
-
-export function Services() {
+export function Services({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   return (
-    <Section id="servicos">
+    <Section id={t.ids.services}>
       <SectionHeading
-        title="O que eu faço"
-        description="Três tipos de trabalho que você pode contratar."
+        title={t.services.title}
+        description={t.services.description}
       />
 
       <div className="grid gap-5 md:grid-cols-3">
-        {services.map((service, index) => {
-          const Icon = service.icon;
+        {t.services.items.map((service, index) => {
+          const Icon = icons[index];
           return (
             <Reveal key={service.title} delay={index * 0.05}>
               <div className="card h-full p-6 transition-colors hover:border-accent/40">

@@ -4,6 +4,7 @@ Portfólio pessoal em **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4**,
 animações em **Framer Motion** e logos oficiais das tecnologias (**Simple Icons**).
 Visual escuro e sóbrio (azul como acento, grade técnica no fundo), inspirado nos
 efeitos das libs do [style-hub](https://github.com/LucasCastro100/style-hub) (Magic UI / Aceternity).
+Em português (`/`), inglês (`/en`) e espanhol (`/es`), com as bandeiras no topo.
 Lista projetos, stacks, experiência e canais de contato (GitHub, LinkedIn, WhatsApp e currículo em PDF).
 
 ## Rodando localmente
@@ -27,9 +28,10 @@ pnpm typecheck  # checagem de tipos (tsc --noEmit)
 ```
 src/
 ├─ app/
-│  ├─ layout.tsx      # metadata, fontes (Geist), fundo animado e barra de progresso
-│  ├─ page.tsx        # monta as seções
+│  ├─ (pt)/, en/, es/ # endereços de cada idioma (só apontam para views/)
 │  └─ globals.css     # tema escuro + utilitários (card, chip, text-gradient) + keyframes
+├─ views/             # as páginas em si: site-layout, home e project
+├─ i18n/              # idiomas: config, textos (pt, en, es) e projetos traduzidos
 ├─ components/
 │  ├─ header, hero, skills, projects, experience, contact, footer
 │  │  └─ hero.tsx        # hero + bloco "Sobre" (foto + bio) na mesma seção
@@ -67,6 +69,9 @@ Todo o conteúdo é orientado a dados — não precisa mexer nos componentes:
   - `highlight: true` → destaca o card;
   - `metrics` → grade de números reais extraídos do código;
   - `systems` → lista expansível de módulos (usada no IdeiasDev, com 5 sistemas).
+- **Traduções:** `src/i18n/`. Os textos da interface ficam em `pt.ts`, `en.ts` e `es.ts`; os projetos em
+  inglês e espanhol, em `projects.ts`. Ao mudar um texto em português, mude também nos outros dois. Se um
+  projeto novo ficar sem tradução, o build para e diz qual falta.
 - **Tecnologias:** `src/data/tech.ts` — cada item é um ícone do pacote `simple-icons`,
   agrupado em Frontend, Backend, Banco de dados, Automação e dados, Servidores e publicação e Ferramentas.
 
