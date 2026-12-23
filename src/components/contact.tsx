@@ -43,7 +43,7 @@ export function Contact({ lang }: { lang: Lang }) {
                 {t.contact.whatsapp}
               </a>
               <a
-                href={profile.resume}
+                href={t.resumeFile}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent/60 hover:bg-accent-soft"

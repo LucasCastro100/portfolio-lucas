@@ -53,7 +53,9 @@ src/
    ├─ projects.ts     # projetos (stack, métricas, links e sistemas internos)
    └─ tech.ts         # tecnologias com logos, agrupadas por categoria
 public/
-├─ curriculo-lucas-oliveira.pdf
+├─ curriculo-lucas-oliveira.pdf        # português
+├─ resume-lucas-oliveira-en.pdf        # inglês, gerado de docs/curriculo/en.html
+├─ curriculum-lucas-oliveira-es.pdf    # espanhol, gerado de docs/curriculo/es.html
 └─ lucas-oliveira.jpg
 ```
 

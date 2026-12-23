@@ -9,7 +9,8 @@ export const es: Dict = {
   nav: { projects: "Proyectos", about: "Sobre mí", services: "Servicios", experience: "Experiencia", contact: "Contacto" },
   language: "Idioma",
   email: "Correo",
-  resume: "Currículum (en portugués)",
+  resume: "Descargar currículum",
+  resumeFile: "/curriculum-lucas-oliveira-es.pdf",
   hero: { available: "Disponible para nuevos proyectos", seeProjects: "Ver proyectos" },
   about: {
     title: "Sobre mí",

@@ -12,6 +12,7 @@ export const pt = {
   language: "Idioma",
   email: "E-mail",
   resume: "Baixar currículo",
+  resumeFile: profile.resume as string,
   hero: { available: "Disponível para novos projetos", seeProjects: "Ver projetos" },
   about: {
     title: "Sobre mim",

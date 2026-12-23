@@ -52,7 +52,7 @@ export function Hero({ lang }: { lang: Lang }) {
                 {t.hero.seeProjects}
               </Magnetic>
               <Magnetic
-                href={profile.resume}
+                href={t.resumeFile}
                 target="_blank"
                 className="gap-2 rounded-full border border-foreground/20 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-neon hover:text-neon"
               >
