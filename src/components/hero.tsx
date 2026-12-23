@@ -39,9 +39,6 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg">
-              {profile.tagline}
-            </p>
           </Reveal>
 
           <Reveal delay={0.55}>

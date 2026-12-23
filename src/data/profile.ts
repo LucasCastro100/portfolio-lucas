@@ -5,8 +5,6 @@ export const profile = {
   headline: "Dev Full Stack, Automação, Análise de Dados, IA e Orientador Pedagógico",
   /** Áreas de atuação, na ordem em que aparecem no Hero. */
   areas: ["Dev Full Stack", "Automação", "Análise de Dados", "IA", "Orientador Pedagógico"],
-  tagline:
-    "Desenvolvo sites, sistemas e automações. Também trabalho com análise de dados, IA e robótica educacional.",
   location: "Uberaba, MG · Brasil",
   email: "lucascastro121295@gmail.com",
   phone: "+55 (34) 99153-5839",

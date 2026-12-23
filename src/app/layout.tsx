@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     default: title,
     template: `%s · ${profile.shortName}`,
   },
-  description: `${profile.tagline} Veja os projetos e fale comigo.`,
+  description: profile.githubBio.paragraphs[0],
   keywords: [
     "Lucas Oliveira",
     "Desenvolvedor Full-Stack",
@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     title,
-    description: profile.tagline,
+    description: profile.githubBio.paragraphs[0],
     siteName: profile.shortName,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: profile.tagline,
+    description: profile.githubBio.paragraphs[0],
   },
 };
 
